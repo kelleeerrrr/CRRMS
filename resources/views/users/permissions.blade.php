@@ -1,17 +1,10 @@
-<x-slot name="title">Manage Permissions - {{ $user->name }}</x-slot>
+<x-app-layout>
+    <x-slot name="title">Manage Permissions - {{ $user->name }}</x-slot>
 
-<x-slot name="breadcrumbs">
-    {{ [
-        ['title' => 'Users', 'url' => route('users.index')],
-        ['title' => $user->name, 'url' => route('users.show', $user)],
-        ['title' => 'Permissions', 'url' => null],
-    ] }}
-</x-slot>
-
-<x-slot name="header">
-    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Manage Permissions</h1>
-    <p class="text-gray-600 dark:text-gray-400">Assign direct permissions to {{ $user->name }}</p>
-</x-slot>
+    <x-slot name="header">
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Manage Permissions</h1>
+        <p class="text-gray-600 dark:text-gray-400">Assign direct permissions to {{ $user->name }}</p>
+    </x-slot>
 
 <x-card>
     <form action="{{ route('users.update-permissions', $user) }}" method="POST">
@@ -43,3 +36,4 @@
         </div>
     </form>
 </x-card>
+</x-app-layout>

@@ -1,13 +1,7 @@
-<x-slot name="title">{{ $user->name }}</x-slot>
+<x-app-layout>
+    <x-slot name="title">{{ $user->name }}</x-slot>
 
-<x-slot name="breadcrumbs">
-    {{ [
-        ['title' => 'Users', 'url' => route('users.index')],
-        ['title' => $user->name, 'url' => null],
-    ] }}
-</x-slot>
-
-<x-slot name="header">
+    <x-slot name="header">
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $user->name }}</h1>
@@ -120,30 +114,6 @@
                 </div>
             @endif
         </x-card>
-
-        <!-- Permissions -->
-        <x-card title="Direct Permissions">
-            <div class="space-y-3">
-                @if($user->permissions->count() > 0)
-                    <div class="flex flex-wrap gap-2">
-                        @foreach($user->permissions as $permission)
-                            <span class="px-2 py-1 text-xs font-semibold text-purple-800 bg-purple-100 rounded-full dark:bg-purple-900 dark:text-purple-100">
-                                {{ $permission->name }}
-                            </span>
-                        @endforeach
-                    </div>
-                @else
-                    <p class="text-sm text-gray-500 dark:text-gray-400">No direct permissions assigned</p>
-                @endif
-            </div>
-            @if(auth()->user()->can('update', $user))
-                <div class="mt-4">
-                    <a href="{{ route('users.permissions', $user) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">
-                        Manage Permissions
-                    </a>
-                </div>
-            @endif
-        </x-card>
     </div>
 
     <!-- Sidebar -->
@@ -180,3 +150,4 @@
         </x-card>
     </div>
 </div>
+</x-app-layout>

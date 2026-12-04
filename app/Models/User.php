@@ -37,6 +37,16 @@ class User extends Authenticatable
         ];
     }
 
+    public function getIsActiveAttribute(): bool
+    {
+        return $this->status === 'active';
+    }
+
+    public function setIsActiveAttribute(bool $value): void
+    {
+        $this->attributes['status'] = $value ? 'active' : 'inactive';
+    }
+
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'role_user');
@@ -114,5 +124,33 @@ class User extends Authenticatable
                 $query->where('name', $permission);
             })
             ->exists();
+    }
+
+    public function assignRole(string $role): void
+    {
+        $roleModel = Role::where('name', $role)->first();
+        if ($roleModel) {
+            $this->roles()->syncWithoutDetaching([$roleModel->id]);
+        }
+    }
+
+    public function syncRoles(array $roles): void
+    {
+        $roleIds = Role::whereIn('name', $roles)->pluck('id')->toArray();
+        $this->roles()->sync($roleIds);
+    }
+
+    public function removeRole(string $role): void
+    {
+        $roleModel = Role::where('name', $role)->first();
+        if ($roleModel) {
+            $this->roles()->detach($roleModel->id);
+        }
+    }
+
+    public function syncPermissions(array $permissions): void
+    {
+        // Permissions are managed through roles, not directly on users
+        // This method is kept for compatibility but does nothing
     }
 }

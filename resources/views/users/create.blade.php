@@ -1,13 +1,7 @@
-<x-slot name="title">Add User</x-slot>
+<x-app-layout>
+    <x-slot name="title">Add User</x-slot>
 
-<x-slot name="breadcrumbs">
-    {{ [
-        ['title' => 'Users', 'url' => route('users.index')],
-        ['title' => 'Add', 'url' => null],
-    ] }}
-</x-slot>
-
-<x-slot name="header">
+    <x-slot name="header">
     <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Add User</h1>
     <p class="text-gray-600 dark:text-gray-400">Create a new user account</p>
 </x-slot>
@@ -57,47 +51,6 @@
                 :error="$errors->first('password_confirmation')"
             />
             
-            <x-input
-                type="text"
-                name="student_id"
-                label="Student ID (Optional)"
-                placeholder="e.g., 20240001"
-                :value="old('student_id')"
-                :error="$errors->first('student_id')"
-            />
-            
-            <x-input
-                type="text"
-                name="employee_id"
-                label="Employee ID (Optional)"
-                placeholder="e.g., EMP001"
-                :value="old('employee_id')"
-                :error="$errors->first('employee_id')"
-            />
-            
-            <x-input
-                type="text"
-                name="phone"
-                label="Phone Number (Optional)"
-                placeholder="e.g., +1234567890"
-                :value="old('phone')"
-                :error="$errors->first('phone')"
-            />
-            
-            <x-select
-                name="department_id"
-                label="Department (Optional)"
-                :options="['' => 'Select department'] + $departments->pluck('name', 'id')->toArray()"
-                :value="old('department_id')"
-            />
-            
-            <x-select
-                name="organization_id"
-                label="Organization (Optional)"
-                :options="['' => 'Select organization'] + $organizations->pluck('name', 'id')->toArray()"
-                :value="old('organization_id')"
-            />
-            
             <x-select
                 name="role"
                 label="Role (Optional)"
@@ -116,3 +69,4 @@
         </div>
     </form>
 </x-card>
+</x-app-layout>
