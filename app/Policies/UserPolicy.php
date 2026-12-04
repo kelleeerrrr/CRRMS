@@ -66,4 +66,12 @@ class UserPolicy
     {
         return $user->can('super-admin');
     }
+
+    /**
+     * Determine whether the user can manage system configuration.
+     */
+    public function manageSystem(User $user): bool
+    {
+        return $user->can('manage_system_config') || $user->can('super-admin');
+    }
 }
