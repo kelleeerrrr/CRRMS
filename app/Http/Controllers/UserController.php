@@ -215,15 +215,28 @@ class UserController extends Controller
     {
         $this->authorize('viewAny', \App\Models\Role::class);
 
-        $roles = \App\Models\Role::with('permissions')->get();
+        $roles = \App\Models\Role::with('permissions')->get()->sortBy('name');
         
         // Get user count for each role
         $roles = $roles->map(function ($role) {
-            $role->user_count = \App\Models\User::role($role->name)->count();
+            $role->user_count = \App\Models\User::whereHas('roles', function($q) use ($role) {
+                $q->where('name', $role->name);
+            })->count();
             return $role;
         });
 
-        return view('roles.index', compact('roles'));
+        // Get all permissions grouped by module
+        $allPermissions = \App\Models\Permission::all()->groupBy('module');
+
+        // Define role descriptions
+        $roleDescriptions = [
+            'user' => 'Students and faculty who use campus facilities, borrow equipment, and manage their own resources.',
+            'school_officer' => 'Manages school-owned facilities, equipment, resources, reservations, and borrowing operations.',
+            'admin' => 'Responsible for system reports, analytics, and operational monitoring.',
+            'super_admin' => 'Responsible for system administration, user roles, permissions, system configuration, and monitoring.',
+        ];
+
+        return view('roles.index', compact('roles', 'allPermissions', 'roleDescriptions'));
     }
 
     public function createRole()

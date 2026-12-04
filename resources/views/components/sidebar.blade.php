@@ -105,7 +105,7 @@
         ],
     ];
 
-    // ADMIN navigation
+    // ADMIN navigation - Reports and Analytics focus
     $adminMenuItems = [
         [
             'title' => 'Dashboard',
@@ -120,26 +120,27 @@
             'active' => str_starts_with($currentRoute, 'announcements'),
         ],
         [
-            'title' => 'Facilities',
-            'icon' => 'heroicon-o-building-office',
-            'route' => 'facilities.reservations.index',
-            'active' => str_starts_with($currentRoute, 'facilities.reservations'),
+            'title' => 'REPORTS',
+            'icon' => 'heroicon-o-chart-bar',
+            'items' => [
+                ['title' => 'Facility Reservations', 'route' => 'reports.facility-reservations', 'active' => $currentRoute === 'reports.facility-reservations'],
+                ['title' => 'Equipment Borrowing', 'route' => 'reports.equipment-borrowing', 'active' => $currentRoute === 'reports.equipment-borrowing'],
+                ['title' => 'Resource Utilization', 'route' => 'reports.resource-utilization', 'active' => $currentRoute === 'reports.resource-utilization'],
+                ['title' => 'Maintenance & Service', 'route' => 'reports.maintenance-service', 'active' => $currentRoute === 'reports.maintenance-service'],
+            ],
         ],
         [
-            'title' => 'Equipment',
-            'icon' => 'heroicon-o-cube',
-            'route' => 'equipment.borrow-requests.index',
-            'active' => str_starts_with($currentRoute, 'equipment.borrow-requests'),
-        ],
-        [
-            'title' => 'Resources',
-            'icon' => 'heroicon-o-document',
-            'route' => 'resources.index',
-            'active' => str_starts_with($currentRoute, 'resources'),
+            'title' => 'EXPORT',
+            'icon' => 'heroicon-o-document-arrow-down',
+            'items' => [
+                ['title' => 'Export Reservations', 'route' => 'reports.export-reservations', 'active' => $currentRoute === 'reports.export-reservations'],
+                ['title' => 'Export Borrowing', 'route' => 'reports.export-borrowing', 'active' => $currentRoute === 'reports.export-borrowing'],
+                ['title' => 'Export Resources', 'route' => 'reports.export-resources', 'active' => $currentRoute === 'reports.export-resources'],
+            ],
         ],
     ];
 
-    // SUPER ADMIN navigation
+    // SUPER ADMIN navigation - System Administration focus
     $superAdminMenuItems = [
         [
             'title' => 'Dashboard',
@@ -154,22 +155,28 @@
             'active' => str_starts_with($currentRoute, 'announcements'),
         ],
         [
-            'title' => 'Facilities',
-            'icon' => 'heroicon-o-building-office',
-            'route' => 'facilities.reservations.index',
-            'active' => str_starts_with($currentRoute, 'facilities.reservations'),
+            'title' => 'USER MANAGEMENT',
+            'icon' => 'heroicon-o-users',
+            'items' => [
+                ['title' => 'Manage Users', 'route' => 'users.index', 'active' => $currentRoute === 'users.index'],
+                ['title' => 'Role & Permission', 'route' => 'roles.index', 'active' => $currentRoute === 'roles.index'],
+            ],
         ],
         [
-            'title' => 'Equipment',
-            'icon' => 'heroicon-o-cube',
-            'route' => 'equipment.borrow-requests.index',
-            'active' => str_starts_with($currentRoute, 'equipment.borrow-requests'),
+            'title' => 'SYSTEM',
+            'icon' => 'heroicon-o-cog',
+            'items' => [
+                ['title' => 'System Configuration', 'route' => 'system.configuration', 'active' => $currentRoute === 'system.configuration'],
+                ['title' => 'Activity Logs', 'route' => 'activity-logs.index', 'active' => $currentRoute === 'activity-logs.index'],
+                ['title' => 'Audit Trails', 'route' => 'audit-trails.index', 'active' => $currentRoute === 'audit-trails.index'],
+            ],
         ],
         [
-            'title' => 'Resources',
-            'icon' => 'heroicon-o-document',
-            'route' => 'resources.index',
-            'active' => str_starts_with($currentRoute, 'resources'),
+            'title' => 'REPORTS',
+            'icon' => 'heroicon-o-chart-bar',
+            'items' => [
+                ['title' => 'System Reports', 'route' => 'reports.system', 'active' => $currentRoute === 'reports.system'],
+            ],
         ],
     ];
 
@@ -181,18 +188,9 @@
         'user' => $userMenuItems,
         default => $userMenuItems,
     };
-
-    if ($user->can('review-borrower-issues')) {
-        $menuItems[] = [
-            'title' => $role === 'school_officer' ? 'Reports' : 'Issue Reports',
-            'icon' => 'heroicon-o-exclamation-triangle',
-            'route' => 'borrower.issues.review',
-            'active' => $currentRoute === 'borrower.issues.review',
-        ];
-    }
 @endphp
 
-<aside id="app-sidebar" class="w-64 max-w-full shrink-0 flex flex-col transition-all duration-300 fixed inset-y-0 left-0 lg:static lg:translate-x-0 z-30 h-full shadow-lg lg:shadow-none border-r" style="background: linear-gradient(180deg, var(--sidebar-bg-start), var(--sidebar-bg-end)); border-color: var(--sidebar-border);" :class="{ 'translate-x-0': mobileSidebarOpen, '-translate-x-full': !mobileSidebarOpen }">
+<aside id="app-sidebar" class="w-64 max-w-full shrink-0 flex flex-col transition-all duration-300 fixed inset-y-0 left-0 lg:static lg:translate-x-0 z-40 h-full shadow-xl lg:shadow-md border-r" style="background: linear-gradient(180deg, var(--sidebar-bg-start), var(--sidebar-bg-end)); border-color: var(--sidebar-border);" :class="{ 'translate-x-0': mobileSidebarOpen, '-translate-x-full': !mobileSidebarOpen }">
     <!-- Logo -->
     <div class="flex items-center justify-between h-16 shrink-0 px-6 border-b" style="background: var(--brand-red); border-color: rgba(255,255,255,0.2);">
         <a href="{{ route('dashboard') }}" class="flex items-center space-x-3">
