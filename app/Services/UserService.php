@@ -24,6 +24,7 @@ class UserService
                 'phone' => $data['phone'] ?? null,
                 'department_id' => $data['department_id'] ?? null,
                 'organization_id' => $data['organization_id'] ?? null,
+                'status' => 'active',
             ]);
 
             // Assign role if provided
@@ -153,11 +154,17 @@ class UserService
     public function toggleUserStatus(User $user): User
     {
         return DB::transaction(function () use ($user) {
-            $user->update(['is_active' => !$user->is_active]);
+            $newStatus = !$user->is_active;
+            $user->update(['status' => $newStatus ? 'active' : 'inactive']);
+
+            // If deactivating the user, invalidate all their sessions
+            if (!$newStatus) {
+                DB::table('sessions')->where('user_id', $user->id)->delete();
+            }
 
             Log::info('User status toggled', [
                 'user_id' => $user->id,
-                'is_active' => $user->is_active,
+                'status' => $newStatus ? 'active' : 'inactive',
             ]);
 
             return $user->fresh();

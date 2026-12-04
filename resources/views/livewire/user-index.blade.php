@@ -4,28 +4,19 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <x-input
                 type="text"
+                name="search"
                 wire:model.live="search"
                 placeholder="Search users..."
                 label="Search"
             />
             
             <x-select
+                name="role"
                 wire:model.live="role"
                 label="Role"
                 :options="['' => 'All Roles'] + $roles->pluck('name', 'name')->toArray()"
             />
             
-            <x-select
-                wire:model.live="department_id"
-                label="Department"
-                :options="['' => 'All Departments'] + $departments->pluck('name', 'id')->toArray()"
-            />
-            
-            <x-select
-                wire:model.live="organization_id"
-                label="Organization"
-                :options="['' => 'All Organizations'] + $organizations->pluck('name', 'id')->toArray()"
-            />
         </div>
         
         <div class="mt-4 flex justify-end">
@@ -67,9 +58,6 @@
                             Role
                         </th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                            Department
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                             Status
                         </th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
@@ -108,11 +96,6 @@
                                 @endforeach
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-900 dark:text-white">
-                                    {{ $user->department->name ?? 'N/A' }}
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
                                 @if($user->is_active)
                                     <span class="px-2 py-1 text-xs font-semibold text-green-800 bg-green-100 rounded-full dark:bg-green-900 dark:text-green-100">Active</span>
                                 @else
@@ -120,13 +103,25 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <a href="{{ route('users.show', $user) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 mr-3">
-                                    View
-                                </a>
                                 @if(auth()->user()->can('update', $user))
                                     <a href="{{ route('users.edit', $user) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 mr-3">
                                         Edit
                                     </a>
+                                    @if($user->is_active)
+                                        <form action="{{ route('users.toggle-status', $user) }}" method="POST" class="inline mr-3" onsubmit="return confirm('Are you sure you want to deactivate this user?')">
+                                            @csrf
+                                            <button type="submit" class="text-orange-600 hover:text-orange-900 dark:text-orange-400 dark:hover:text-orange-300">
+                                                Deactivate
+                                            </button>
+                                        </form>
+                                    @else
+                                        <form action="{{ route('users.toggle-status', $user) }}" method="POST" class="inline mr-3" onsubmit="return confirm('Are you sure you want to activate this user?')">
+                                            @csrf
+                                            <button type="submit" class="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300">
+                                                Activate
+                                            </button>
+                                        </form>
+                                    @endif
                                 @endif
                                 @if(auth()->user()->can('delete', $user))
                                     <form action="{{ route('users.destroy', $user) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this user?')">
@@ -141,7 +136,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-12 text-center">
+                            <td colspan="5" class="px-6 py-12 text-center">
                                 <x-empty-state title="No users found" description="Try adjusting your filters or add a new user." />
                             </td>
                         </tr>

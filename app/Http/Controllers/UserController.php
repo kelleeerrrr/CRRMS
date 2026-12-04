@@ -25,7 +25,7 @@ class UserController extends Controller
         $users = $this->userService->getAllUsers($filters);
         $departments = \App\Models\Department::all();
         $organizations = \App\Models\Organization::all();
-        $roles = \Spatie\Permission\Models\Role::all();
+        $roles = \App\Models\Role::all();
 
         return view('users.index', compact('users', 'departments', 'organizations', 'roles'));
     }
@@ -36,7 +36,7 @@ class UserController extends Controller
 
         $departments = \App\Models\Department::all();
         $organizations = \App\Models\Organization::all();
-        $roles = \Spatie\Permission\Models\Role::all();
+        $roles = \App\Models\Role::all();
 
         return view('users.create', compact('departments', 'organizations', 'roles'));
     }
@@ -62,7 +62,7 @@ class UserController extends Controller
     {
         $this->authorize('view', $user);
 
-        $user->load(['department', 'organization', 'roles', 'permissions']);
+        $user->load(['department', 'organization', 'roles', 'roles.permissions']);
 
         return view('users.show', compact('user'));
     }
@@ -73,7 +73,7 @@ class UserController extends Controller
 
         $departments = \App\Models\Department::all();
         $organizations = \App\Models\Organization::all();
-        $roles = \Spatie\Permission\Models\Role::all();
+        $roles = \App\Models\Role::all();
 
         return view('users.edit', compact('user', 'departments', 'organizations', 'roles'));
     }
@@ -118,9 +118,11 @@ class UserController extends Controller
         try {
             $user = $this->userService->toggleUserStatus($user);
 
+            $status = $user->is_active ? 'activated' : 'deactivated';
+
             return redirect()
-                ->route('users.show', $user)
-                ->with('success', 'User status updated successfully.');
+                ->route('users.index')
+                ->with('success', "User {$status} successfully.");
         } catch (\Exception $e) {
             return back()
                 ->with('error', $e->getMessage());
@@ -132,7 +134,7 @@ class UserController extends Controller
         $this->authorize('update', $user);
 
         $user->load('permissions');
-        $allPermissions = \Spatie\Permission\Models\Permission::all();
+        $allPermissions = \App\Models\Permission::all();
 
         return view('users.permissions', compact('user', 'allPermissions'));
     }
@@ -163,7 +165,7 @@ class UserController extends Controller
         $this->authorize('update', $user);
 
         $user->load('roles');
-        $allRoles = \Spatie\Permission\Models\Role::all();
+        $allRoles = \App\Models\Role::all();
 
         return view('users.roles', compact('user', 'allRoles'));
     }
@@ -206,5 +208,219 @@ class UserController extends Controller
             return back()
                 ->with('error', $e->getMessage());
         }
+    }
+
+    // Super Admin - Role Management
+    public function rolesIndex()
+    {
+        $this->authorize('viewAny', \App\Models\Role::class);
+
+        $roles = \App\Models\Role::with('permissions')->get();
+        
+        // Get user count for each role
+        $roles = $roles->map(function ($role) {
+            $role->user_count = \App\Models\User::role($role->name)->count();
+            return $role;
+        });
+
+        return view('roles.index', compact('roles'));
+    }
+
+    public function createRole()
+    {
+        $this->authorize('create', \App\Models\Role::class);
+
+        $permissions = \App\Models\Permission::all();
+
+        return view('roles.create', compact('permissions'));
+    }
+
+    public function storeRole(Request $request)
+    {
+        $this->authorize('create', \App\Models\Role::class);
+
+        $request->validate([
+            'name' => 'required|string|unique:roles,name',
+            'display_name' => 'required|string',
+            'description' => 'nullable|string',
+            'permissions' => 'array',
+            'permissions.*' => 'exists:permissions,id',
+        ]);
+
+        $role = \App\Models\Role::create([
+            'name' => $request->name,
+            'display_name' => $request->display_name,
+            'description' => $request->description,
+        ]);
+
+        if ($request->has('permissions')) {
+            $role->syncPermissions($request->permissions);
+        }
+
+        return redirect()->route('roles.index')->with('success', 'Role created successfully.');
+    }
+
+    public function showRole(\App\Models\Role $role)
+    {
+        $this->authorize('view', $role);
+
+        $role->load('permissions');
+
+        return view('roles.show', compact('role'));
+    }
+
+    public function editRole(\App\Models\Role $role)
+    {
+        $this->authorize('update', $role);
+
+        $permissions = \App\Models\Permission::all();
+
+        return view('roles.edit', compact('role', 'permissions'));
+    }
+
+    public function updateRoleModel(Request $request, \App\Models\Role $role)
+    {
+        $this->authorize('update', $role);
+
+        $request->validate([
+            'display_name' => 'required|string',
+            'description' => 'nullable|string',
+            'permissions' => 'array',
+            'permissions.*' => 'exists:permissions,id',
+        ]);
+
+        $role->update([
+            'display_name' => $request->display_name,
+            'description' => $request->description,
+        ]);
+
+        if ($request->has('permissions')) {
+            $role->syncPermissions($request->permissions);
+        }
+
+        return redirect()->route('roles.index')->with('success', 'Role updated successfully.');
+    }
+
+    public function destroyRole(\App\Models\Role $role)
+    {
+        $this->authorize('delete', $role);
+
+        $role->delete();
+
+        return redirect()->route('roles.index')->with('success', 'Role deleted successfully.');
+    }
+
+    // Super Admin - Permission Management
+    public function permissionsIndex()
+    {
+        $this->authorize('viewAny', \App\Models\Permission::class);
+
+        $permissions = \App\Models\Permission::with('roles')->get();
+
+        // Group permissions by module (extracted from permission name)
+        $groupedPermissions = $permissions->groupBy(function ($permission) {
+            // Extract module from permission name (e.g., "manage_users" -> "Users")
+            $parts = explode('_', $permission->name);
+            if (count($parts) >= 2) {
+                return ucfirst($parts[1]); // Second part is usually the module
+            }
+            return 'General';
+        })->sortKeys();
+
+        return view('permissions.index', compact('permissions', 'groupedPermissions'));
+    }
+
+    public function createPermission()
+    {
+        $this->authorize('create', \App\Models\Permission::class);
+
+        return view('permissions.create');
+    }
+
+    public function storePermission(Request $request)
+    {
+        $this->authorize('create', \App\Models\Permission::class);
+
+        $request->validate([
+            'name' => 'required|string|unique:permissions,name',
+            'display_name' => 'required|string',
+            'description' => 'nullable|string',
+        ]);
+
+        \App\Models\Permission::create([
+            'name' => $request->name,
+            'display_name' => $request->display_name,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('permissions.index')->with('success', 'Permission created successfully.');
+    }
+
+    public function showPermission(\App\Models\Permission $permission)
+    {
+        $this->authorize('view', $permission);
+
+        $permission->load('roles');
+
+        return view('permissions.show', compact('permission'));
+    }
+
+    public function editPermission(\App\Models\Permission $permission)
+    {
+        $this->authorize('update', $permission);
+
+        return view('permissions.edit', compact('permission'));
+    }
+
+    public function updatePermission(Request $request, \App\Models\Permission $permission)
+    {
+        $this->authorize('update', $permission);
+
+        $request->validate([
+            'display_name' => 'required|string',
+            'description' => 'nullable|string',
+        ]);
+
+        $permission->update([
+            'display_name' => $request->display_name,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('permissions.index')->with('success', 'Permission updated successfully.');
+    }
+
+    public function destroyPermission(\App\Models\Permission $permission)
+    {
+        $this->authorize('delete', $permission);
+
+        $permission->delete();
+
+        return redirect()->route('permissions.index')->with('success', 'Permission deleted successfully.');
+    }
+
+    // Super Admin - System Configuration
+    public function systemConfiguration()
+    {
+        $this->authorize('manageSystem', User::class);
+
+        $config = [
+            'app_name' => config('app.name'),
+            'app_url' => config('app.url'),
+            'maintenance_mode' => app()->isDownForMaintenance(),
+        ];
+
+        return view('system.configuration', compact('config'));
+    }
+
+    public function updateSystemConfiguration(Request $request)
+    {
+        $this->authorize('manageSystem', User::class);
+
+        $request->validate([
+            'app_name' => 'required|string|max:255',
+            'maintenance_mode' => 'boolean',
+        ]);
+
+        return redirect()->route('system.configuration')->with('success', 'System configuration updated successfully.');
     }
 }

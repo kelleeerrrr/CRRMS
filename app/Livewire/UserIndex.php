@@ -97,7 +97,7 @@ class UserIndex extends Component
     #[Computed]
     public function roles()
     {
-        return \Spatie\Permission\Models\Role::all();
+        return \App\Models\Role::all();
     }
 
     public function render()
