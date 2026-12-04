@@ -159,7 +159,7 @@
             'icon' => 'heroicon-o-users',
             'items' => [
                 ['title' => 'Manage Users', 'route' => 'users.index', 'active' => $currentRoute === 'users.index'],
-                ['title' => 'Role & Permission Management', 'route' => 'roles.index', 'active' => $currentRoute === 'roles.index'],
+                ['title' => 'Role & Permission', 'route' => 'roles.index', 'active' => $currentRoute === 'roles.index'],
             ],
         ],
         [
@@ -188,15 +188,6 @@
         'user' => $userMenuItems,
         default => $userMenuItems,
     };
-
-    if ($user->can('review-borrower-issues')) {
-        $menuItems[] = [
-            'title' => $role === 'school_officer' ? 'Reports' : 'Issue Reports',
-            'icon' => 'heroicon-o-exclamation-triangle',
-            'route' => 'borrower.issues.review',
-            'active' => $currentRoute === 'borrower.issues.review',
-        ];
-    }
 @endphp
 
 <aside id="app-sidebar" class="w-64 max-w-full shrink-0 flex flex-col transition-all duration-300 fixed inset-y-0 left-0 lg:static lg:translate-x-0 z-40 h-full shadow-xl lg:shadow-md border-r" style="background: linear-gradient(180deg, var(--sidebar-bg-start), var(--sidebar-bg-end)); border-color: var(--sidebar-border);" :class="{ 'translate-x-0': mobileSidebarOpen, '-translate-x-full': !mobileSidebarOpen }">
