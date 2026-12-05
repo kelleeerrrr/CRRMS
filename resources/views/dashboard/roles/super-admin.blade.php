@@ -1,26 +1,4 @@
-<div class="account-dashboard space-y-6">
-    <section class="account-dashboard-banner relative isolate overflow-hidden rounded-3xl p-6 text-white sm:p-9 xl:pr-[18rem]">
-        <div class="relative max-w-2xl">
-            <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl">Super Admin Dashboard</h1>
-            <p class="mt-3 text-sm leading-relaxed text-white sm:text-base">Welcome back, {{ auth()->user()->name }}. Manage campus accounts and review system activity.</p>
-            <div class="mt-6 flex flex-wrap gap-3">
-                <a href="{{ route('users.index') }}" class="account-banner-tile inline-flex min-h-[2.75rem] items-center gap-2 rounded-xl px-4 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                    <x-heroicon-o-users class="h-5 w-5" aria-hidden="true" />
-                    Manage users
-                </a>
-                <a href="{{ route('activity-logs.index') }}" class="inline-flex min-h-[2.75rem] items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-4 text-sm font-semibold transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                    <x-heroicon-o-clipboard-document-list class="h-5 w-5" aria-hidden="true" />
-                    Activity logs
-                </a>
-            </div>
-        </div>
-        <div class="pointer-events-none absolute right-9 top-1/2 hidden -translate-y-1/2 items-center gap-3 xl:flex" aria-hidden="true">
-            <span class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/10 text-white"><x-heroicon-o-users class="h-7 w-7" /></span>
-            <span class="account-banner-tile account-banner-mark grid h-24 w-24 place-items-center rounded-2xl"><x-heroicon-o-building-office class="h-12 w-12" /></span>
-            <span class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/10 text-white"><x-heroicon-o-key class="h-7 w-7" /></span>
-        </div>
-    </section>
-
+<div class="space-y-6">
     <div class="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-4">
         <x-dashboard.stat-card title="Total Users" :value="number_format($stats['total_users'])" icon="users" />
         <x-dashboard.stat-card title="Active Users" :value="number_format($stats['active_users'])" icon="check-circle" />

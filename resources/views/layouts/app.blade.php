@@ -17,9 +17,9 @@
         <!-- Livewire Styles -->
         @livewireStyles
     </head>
-    <body class="font-sans antialiased" style="color: var(--text-primary);">
+    <body class="account-ui font-sans antialiased">
         @php($accountRole = auth()->user()->roles()->first()?->name ?? 'user')
-        <div id="app" @class(['flex h-screen overflow-hidden supports-[height:100dvh]:h-dvh', 'account-ui' => $accountRole === 'super_admin']) x-data="{ mobileSidebarOpen: false }" @keydown.escape.window="mobileSidebarOpen = false">
+        <div id="app" class="flex h-screen overflow-hidden supports-[height:100dvh]:h-dvh" x-data="{ mobileSidebarOpen: false }" @keydown.escape.window="mobileSidebarOpen = false">
             <!-- Sidebar -->
             @include('components.sidebar', ['role' => $accountRole])
 

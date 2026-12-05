@@ -2,7 +2,7 @@
     'data' => [],
     'title' => null,
     'height' => 250,
-    'colors' => ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'],
+    'colors' => ['#651525', '#b34457', '#d78794', '#825244', '#a3755b', '#e7b4a3'],
     'darkColors' => null,
     'textLegend' => false,
     'loading' => false,
@@ -10,7 +10,7 @@
 
 @php
     $chartId = 'donut-chart-' . ($attributes['id'] ?? uniqid());
-    $darkColors ??= $colors;
+    $darkColors ??= ['#f0f0f0', '#8a8a8a', '#bcbcbc', '#606060', '#d5d5d5', '#a5a5a5'];
 @endphp
 
 <div class="relative min-w-0 {{ $loading ? 'h-64' : '' }}">
@@ -40,34 +40,15 @@
         @push('scripts')
         <script>
             document.addEventListener('DOMContentLoaded', function () {
-                const root = document.documentElement;
                 const target = document.getElementById(@js($chartId));
-                if (!target) return;
-
-                const lightColors = @js($colors);
-                const darkColors = @js($darkColors);
                 const textLegend = @js($textLegend);
-                const currentTheme = () => root.classList.contains('dark') ? 'dark' : 'light';
-                const themeOptions = mode => ({
-                    chart: { background: 'transparent', foreColor: mode === 'dark' ? '#f5f5f5' : '#262626' },
-                    theme: { mode },
-                    colors: mode === 'dark' ? darkColors : lightColors,
-                    stroke: { colors: [mode === 'dark' ? '#1b1b1b' : '#fffdfa'] },
-                    tooltip: { theme: mode },
-                });
 
-                let mode = currentTheme();
-                const appearance = themeOptions(mode);
-                const chart = new ApexCharts(target, {
-                    ...appearance,
+                window.renderDashboardChart(target, {
                     series: @js(array_column($data, 'y')),
                     labels: @js(array_column($data, 'x')),
                     chart: {
-                        ...appearance.chart,
                         type: 'donut',
-                        width: '100%',
                         height: textLegend ? '100%' : @js($height),
-                        redrawOnParentResize: true,
                         toolbar: { show: false },
                     },
                     plotOptions: {
@@ -83,22 +64,7 @@
                         formatter: (value, options) => options.w.globals.series[options.seriesIndex],
                     },
                     legend: { show: !textLegend, position: 'bottom' },
-                });
-
-                chart.render().then(() => {
-                    const syncTheme = () => {
-                        const nextMode = currentTheme();
-                        if (nextMode === mode) return;
-                        mode = nextMode;
-                        chart.updateOptions(themeOptions(mode), false, false);
-                    };
-
-                    new MutationObserver(syncTheme).observe(root, {
-                        attributes: true,
-                        attributeFilter: ['class'],
-                    });
-                    syncTheme();
-                });
+                }, { lightColors: @js($colors), darkColors: @js($darkColors) });
             });
         </script>
         @endpush

@@ -9,7 +9,7 @@
     $chartId = 'bar-chart-' . ($attributes['id'] ?? uniqid());
 @endphp
 
-<div class="relative {{ $loading ? 'h-64' : '' }}">
+<div class="relative min-w-0 {{ $loading ? 'h-64' : '' }}">
     @if($loading)
         <x-loading-skeleton class="h-64" />
     @else
@@ -33,26 +33,23 @@
         // Check if data is x/y format (array of objects with x and y keys)
         const isXYFormat = Array.isArray(data) && data.length > 0 && data[0].hasOwnProperty('x') && data[0].hasOwnProperty('y');
 
-        let series, categories, colors;
+        let series, categories;
 
         if (isMultiSeries) {
             series = data.series;
             categories = data.categories;
-            colors = ['#3B82F6', '#10B981'];
         } else if (isXYFormat) {
             series = [{
                 name: 'Count',
                 data: data.map(item => item.y)
             }];
             categories = data.map(item => item.x);
-            colors = ['#3B82F6'];
         } else {
             series = [{
                 name: 'Count',
                 data: data
             }];
             categories = undefined;
-            colors = ['#3B82F6'];
         }
 
         const options = {
@@ -68,7 +65,6 @@
                     columnWidth: '60%',
                 }
             },
-            colors: colors,
             xaxis: {
                 categories: categories,
                 labels: {
@@ -86,7 +82,6 @@
                 }
             },
             grid: {
-                borderColor: '#e5e7eb',
                 strokeDashArray: 4,
             },
             theme: {
@@ -94,8 +89,7 @@
             }
         };
 
-        const chart = new ApexCharts(document.querySelector("#{{ $chartId }}"), options);
-        chart.render();
+        window.renderDashboardChart(document.getElementById(@js($chartId)), options);
     });
 </script>
 @endpush

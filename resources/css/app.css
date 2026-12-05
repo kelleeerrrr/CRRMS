@@ -172,8 +172,8 @@
     }
 }
 
-/* Apply the sign-in palette to accounts that opt into the refreshed shell. */
-.account-ui {
+/* Shared signed-in palette. */
+body.account-ui {
     --bg-page-start: #f7efeb;
     --text-primary: #261d20;
     --text-secondary: #62535a;
@@ -199,6 +199,13 @@
     --stat-orange-light-bg: var(--card-bg);
     --stat-orange-light-border: var(--card-border);
     --stat-orange-light-chip: #f8e5e7;
+    --stat-orange-deep-bg: var(--stat-orange-light-bg);
+    --stat-orange-deep-border: var(--stat-orange-light-border);
+    --stat-orange-deep-chip: var(--stat-orange-light-chip);
+    --section-card-bg: var(--card-bg);
+    --section-card-border: var(--card-border);
+    --section-card-icon-bg: var(--stat-orange-light-chip);
+    --section-card-icon-color: var(--stat-icon-color);
     --stat-icon-color: #8b1d2c;
     --account-accent-surface: #f8e5e7;
     --account-accent-text: #7e1f30;
@@ -212,7 +219,7 @@
     color: var(--text-primary);
 }
 
-.dark .account-ui {
+.dark body.account-ui {
     --bg-page-start: #0d0d0d;
     --text-primary: #fafafa;
     --text-secondary: #dedede;
@@ -250,6 +257,15 @@
     --stat-orange-light-bg: var(--card-bg);
     --stat-orange-light-border: var(--card-border);
     --stat-orange-light-chip: #3b3b3b;
+    --stat-orange-deep-bg: var(--stat-orange-light-bg);
+    --stat-orange-deep-border: var(--stat-orange-light-border);
+    --stat-orange-deep-chip: var(--stat-orange-light-chip);
+    --section-card-bg: var(--card-bg);
+    --section-card-border: var(--card-border);
+    --section-card-icon-bg: var(--stat-orange-light-chip);
+    --section-card-icon-color: var(--stat-icon-color);
+    --row-icon-bg: var(--stat-orange-light-chip);
+    --row-icon-color: var(--stat-icon-color);
     --stat-icon-color: #ededed;
     --account-accent-surface: #343434;
     --account-accent-text: #f5f5f5;
@@ -315,6 +331,7 @@ a.account-banner-tile:hover {
 
 .dark .account-dashboard {
     --card-bg: linear-gradient(155deg, #262626, #171717 76%);
+    --stat-orange-deep-bg: var(--card-bg);
     --stat-orange-light-bg: var(--card-bg);
 }
 
@@ -343,7 +360,7 @@ a.account-banner-tile:hover {
 }
 
 /* Neutralize Tailwind surfaces inside the dark account theme. */
-.dark .account-ui {
+.dark body.account-ui {
     color-scheme: dark;
     --account-gray-50: 250 250 250;
     --account-gray-100: 244 244 244;
