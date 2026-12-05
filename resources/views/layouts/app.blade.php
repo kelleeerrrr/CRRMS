@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" :class="{ 'dark': darkMode }" @keydown.window.prevent.ctrl.k="$dispatch('open-global-search')">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1{{ $fillHeight ? ', interactive-widget=resizes-content' : '' }}">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'CRRMS') }} - {{ $title ?? 'Campus Resource Reservation Management System' }}</title>
@@ -17,7 +17,7 @@
         <!-- Livewire Styles -->
         @livewireStyles
     </head>
-    <body class="account-ui font-sans antialiased">
+    <body @class(['account-ui font-sans antialiased', 'overflow-hidden' => $fillHeight])>
         @php($accountRole = auth()->user()->roles()->first()?->name ?? 'user')
         <div id="app" class="flex h-screen overflow-hidden supports-[height:100dvh]:h-dvh" x-data="{ mobileSidebarOpen: false }" @keydown.escape.window="mobileSidebarOpen = false">
             <!-- Sidebar -->
@@ -29,8 +29,8 @@
                 @include('components.topbar')
 
                 <!-- Page Content -->
-                <main @class(['min-h-0 flex-1 overscroll-y-contain', 'overflow-hidden' => isset($fillHeight), 'overflow-y-auto' => !isset($fillHeight)])>
-                    <div @class(['mx-auto max-w-7xl px-4 sm:px-6 lg:px-8', 'flex h-full flex-col pt-3 sm:pt-6' => isset($fillHeight), 'py-6' => !isset($fillHeight)])>
+                <main @class(['min-h-0 flex-1 overscroll-y-contain', 'overflow-hidden' => $fillHeight, 'overflow-y-auto' => !$fillHeight])>
+                    <div @class(['mx-auto max-w-7xl px-4 sm:px-6 lg:px-8', 'flex h-full min-h-0 w-full flex-col pt-3 sm:pt-6' => $fillHeight, 'py-6' => !$fillHeight])>
                         <!-- Breadcrumbs -->
                         @if(isset($breadcrumbs))
                             @include('components.breadcrumbs', ['breadcrumbs' => $breadcrumbs])
@@ -38,7 +38,7 @@
 
                         <!-- Page Header -->
                         @isset($header)
-                            <header @class(['mb-3 shrink-0 sm:mb-4' => isset($fillHeight), 'mb-6' => !isset($fillHeight)])>
+                            <header @class(['mb-3 shrink-0 sm:mb-4' => $fillHeight, 'mb-6' => !$fillHeight])>
                                 {{ $header }}
                             </header>
                         @endisset

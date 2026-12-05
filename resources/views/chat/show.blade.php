@@ -1,12 +1,11 @@
-<x-app-layout>
-    <x-slot name="fillHeight"></x-slot>
+<x-app-layout :fill-height="true">
     <x-slot name="title">{{ $conversation->type === 'group' ? $conversation->name : ($conversation->participants->where('id', '!=', auth()->id())->first()?->name ?? 'Chat') }}</x-slot>
 
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <div class="flex items-center">
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center">
                 @if($conversation->type === 'group')
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-semibold mr-3">
+                    <div class="h-10 w-10 shrink-0 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-semibold mr-3">
                         👥
                     </div>
                 @else
@@ -16,13 +15,13 @@
                     @if($otherParticipant && $otherParticipant->profile_photo_path)
                         <img src="{{ asset('storage/' . $otherParticipant->profile_photo_path) }}" alt="{{ $otherParticipant->name }}" class="w-10 h-10 rounded-full object-cover mr-3">
                     @elseif($otherParticipant)
-                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold mr-3">
+                        <div class="h-10 w-10 shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold mr-3">
                             {{ strtoupper(substr($otherParticipant->name, 0, 1)) }}
                         </div>
                     @endif
                 @endif
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    <h1 class="break-words text-lg font-bold text-gray-900 dark:text-white sm:text-2xl">
                         {{ $conversation->type === 'group' ? $conversation->name : ($otherParticipant?->name ?? 'Unknown') }}
                     </h1>
                     @if($conversation->type === 'group')
@@ -30,7 +29,7 @@
                     @endif
                 </div>
             </div>
-            <div class="flex items-center space-x-3">
+            <div class="flex shrink-0 items-center space-x-3">
                 @if($conversation->type === 'group' && auth()->user()->can('update', $conversation))
                     <a href="{{ route('chat.edit', $conversation) }}" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
                         Edit
@@ -46,7 +45,7 @@
     <div class="flex min-h-0 flex-1 flex-col">
         <!-- Resource Information Card - Pinned at Top -->
         @if($conversation->resource_type && $conversation->resource)
-            <div class="shrink-0 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+            <div class="min-h-0 max-h-[35vh] overflow-y-auto overscroll-y-contain border-b border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800 supports-[height:100dvh]:max-h-[35dvh]">
                 @if($conversation->resource_type === 'facility')
                     <x-facility-info-card :facility="$conversation->facility" :reservation="$conversation->facilityReservation" />
                 @elseif($conversation->resource_type === 'equipment')
@@ -57,47 +56,46 @@
             </div>
         @endif
 
-        <div id="chat-thread-scroll" class="min-h-0 flex-1 overflow-y-auto overscroll-y-contain pb-4">
-    <div class="h-[calc(100vh-200px)] flex flex-col">
-        <!-- Messages -->
-        <div class="flex-1 overflow-y-auto space-y-4 mb-4" id="messages-container">
-            @forelse($messages as $message)
-                @if($message->type === 'system')
-                    <div class="flex justify-center">
-                        <span class="px-3 py-1 text-xs text-gray-500 bg-gray-100 dark:bg-gray-700 rounded-full">
-                            {{ $message->content }}
-                        </span>
-                    </div>
-                @else
-                    <div class="flex {{ $message->sender_id === auth()->id() ? 'justify-end' : 'justify-start' }}">
-                        <div class="max-w-xs lg:max-w-md">
-                            <div class="flex items-end {{ $message->sender_id === auth()->id() ? 'flex-row-reverse' : 'flex-row' }}">
-                                @if($message->sender->profile_photo_path)
-                                    <img src="{{ asset('storage/' . $message->sender->profile_photo_path) }}" alt="{{ $message->sender->name }}" class="w-8 h-8 rounded-full object-cover {{ $message->sender_id === auth()->id() ? 'ml-2' : 'mr-2' }}">
-                                @else
-                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm {{ $message->sender_id === auth()->id() ? 'ml-2' : 'mr-2' }}">
-                                        {{ strtoupper(substr($message->sender->name, 0, 1)) }}
-                                    </div>
-                                @endif
-                                <div class="{{ $message->sender_id === auth()->id() ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white' }} rounded-lg px-4 py-2">
-                                    @if($message->type === 'file' && $message->file_path)
-                                        <div class="flex items-center space-x-2">
-                                            📎
-                                            <a href="{{ asset('storage/' . $message->file_path) }}" target="_blank" class="underline">
-                                                {{ $message->file_name }}
-                                            </a>
-                                        </div>
+        <div id="chat-thread-scroll" role="region" aria-label="Conversation messages" tabindex="0"
+            class="min-h-0 flex-1 overflow-y-auto overscroll-y-contain pb-4">
+            <div id="messages-container" class="space-y-4">
+                @forelse($messages as $message)
+                    @if($message->type === 'system')
+                        <div class="flex justify-center">
+                            <span class="px-3 py-1 text-xs text-gray-500 bg-gray-100 dark:bg-gray-700 rounded-full">
+                                {{ $message->content }}
+                            </span>
+                        </div>
+                    @else
+                        <div class="flex {{ $message->sender_id === auth()->id() ? 'justify-end' : 'justify-start' }}">
+                            <div class="min-w-0 max-w-full sm:max-w-md">
+                                <div class="flex items-end {{ $message->sender_id === auth()->id() ? 'flex-row-reverse' : 'flex-row' }}">
+                                    @if($message->sender->profile_photo_path)
+                                        <img src="{{ asset('storage/' . $message->sender->profile_photo_path) }}" alt="{{ $message->sender->name }}" class="w-8 h-8 rounded-full object-cover {{ $message->sender_id === auth()->id() ? 'ml-2' : 'mr-2' }}">
                                     @else
-                                        <p class="text-sm">{{ $message->content }}</p>
+                                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm {{ $message->sender_id === auth()->id() ? 'ml-2' : 'mr-2' }}">
+                                            {{ strtoupper(substr($message->sender->name, 0, 1)) }}
+                                        </div>
                                     @endif
-                                    <p class="text-xs {{ $message->sender_id === auth()->id() ? 'text-blue-200' : 'text-gray-500' }} mt-1">
-                                        {{ $message->created_at->format('H:i') }}
-                                    </p>
+                                    <div class="{{ $message->sender_id === auth()->id() ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white' }} min-w-0 break-words rounded-lg px-4 py-2">
+                                        @if($message->type === 'file' && $message->file_path)
+                                            <div class="flex items-center space-x-2">
+                                                📎
+                                                <a href="{{ asset('storage/' . $message->file_path) }}" target="_blank" class="underline">
+                                                    {{ $message->file_name }}
+                                                </a>
+                                            </div>
+                                        @else
+                                            <p class="text-sm">{{ $message->content }}</p>
+                                        @endif
+                                        <p class="text-xs {{ $message->sender_id === auth()->id() ? 'text-blue-200' : 'text-gray-500' }} mt-1">
+                                            {{ $message->created_at->format('H:i') }}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                @endif
+                    @endif
                 @empty
                     <div class="text-center text-gray-500 dark:text-gray-400">
                         <p>No messages yet. Start the conversation!</p>
@@ -106,7 +104,7 @@
             </div>
         </div>
 
-        <div class="shrink-0 border-t border-gray-200 bg-gray-50 pb-3 pt-3 dark:border-gray-700 dark:bg-gray-900 sm:pb-4">
+        <div class="shrink-0 border-t border-gray-200 bg-gray-50 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 dark:border-gray-700 dark:bg-gray-900 sm:pb-4">
             <!-- Typing Indicator -->
             @if(count($typingUsers) > 0)
                 <div class="mb-2 text-sm text-gray-500 dark:text-gray-400">
