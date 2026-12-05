@@ -1,12 +1,15 @@
+import './chat-thread';
 import './inventory-search';
 import './report-filter';
 import Alpine from 'alpinejs';
 import Echo from 'laravel-echo';
 import Pusher from 'pusher-js';
 import ApexCharts from 'apexcharts';
+import { renderDashboardChart } from './dashboard-charts';
 
 window.Alpine = Alpine;
 window.ApexCharts = ApexCharts;
+window.renderDashboardChart = renderDashboardChart;
 
 // Initialize Laravel Echo with Reverb
 window.Echo = new Echo({

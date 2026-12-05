@@ -21,12 +21,20 @@ class AuditTrailController extends Controller
     {
         $this->authorize('viewAny', AuditTrail::class);
 
-        $filters = $request->only(['user_id', 'model_type', 'action', 'start_date', 'end_date', 'search']);
+        $filters = $request->validate([
+            'user_id' => ['nullable', 'uuid'],
+            'table_name' => ['nullable', 'string', 'max:255'],
+            'model_type' => ['nullable', 'string', 'max:255'],
+            'action' => ['nullable', 'string', 'max:255'],
+            'start_date' => ['nullable', 'date_format:Y-m-d'],
+            'end_date' => ['nullable', 'date_format:Y-m-d'],
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
         $auditTrails = $this->auditTrailService->getAuditTrails($filters);
         $statistics = $this->auditTrailService->getAuditStatistics();
-        $users = User::all();
+        $users = User::orderBy('name')->get(['id', 'name']);
 
-        return view('audit-trails.index', compact('auditTrails', 'statistics', 'users'));
+        return view('audit-trails.index', compact('auditTrails', 'statistics', 'users', 'filters'));
     }
 
     public function show(AuditTrail $auditTrail)

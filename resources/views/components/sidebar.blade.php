@@ -1,7 +1,6 @@
 @php
     $user = auth()->user();
     $currentRoute = request()->route()->getName();
-    $role = $user->roles()->first()?->name ?? 'user';
 
     // USER navigation
     $userMenuItems = [
@@ -149,23 +148,23 @@
             'icon' => 'heroicon-o-users',
             'items' => [
                 ['title' => 'Manage Users', 'route' => 'users.index', 'active' => $currentRoute === 'users.index'],
-                ['title' => 'Role & Permission', 'route' => '#', 'active' => false],
+                ['title' => 'Roles & Permissions', 'route' => 'roles.index', 'active' => $currentRoute === 'roles.index'],
             ],
         ],
         [
             'title' => 'SYSTEM',
             'icon' => 'heroicon-o-cog',
             'items' => [
-                ['title' => 'System Configuration', 'route' => '#', 'active' => false],
-                ['title' => 'Activity Logs', 'route' => 'activity-logs.index', 'active' => $currentRoute === 'activity-logs.index'],
-                ['title' => 'Audit Trails', 'route' => 'audit-trails.index', 'active' => $currentRoute === 'audit-trails.index'],
+                ['title' => 'System Configuration', 'route' => 'system.configuration', 'active' => $currentRoute === 'system.configuration'],
+                ['title' => 'Activity Logs', 'route' => 'activity-logs.index', 'active' => request()->routeIs('activity-logs.*')],
+                ['title' => 'Audit Trails', 'route' => 'audit-trails.index', 'active' => request()->routeIs('audit-trails.*')],
             ],
         ],
         [
             'title' => 'REPORTS',
             'icon' => 'heroicon-o-chart-bar',
             'items' => [
-                ['title' => 'System Reports', 'route' => '#', 'active' => false],
+                ['title' => 'System Reports', 'route' => 'reports.system', 'active' => $currentRoute === 'reports.system'],
             ],
         ],
     ];
@@ -180,14 +179,14 @@
     };
 @endphp
 
-<aside id="app-sidebar" class="w-64 max-w-full shrink-0 flex flex-col transition-all duration-300 fixed inset-y-0 left-0 lg:static lg:translate-x-0 z-40 h-full shadow-xl lg:shadow-md border-r" style="background: linear-gradient(180deg, var(--sidebar-bg-start), var(--sidebar-bg-end)); border-color: var(--sidebar-border);" :class="{ 'translate-x-0': mobileSidebarOpen, '-translate-x-full': !mobileSidebarOpen }">
+<aside id="app-sidebar" class="w-64 max-w-full shrink-0 flex flex-col transition-all duration-300 fixed inset-y-0 left-0 -translate-x-full lg:static lg:translate-x-0 z-40 h-full shadow-xl lg:shadow-md border-r" style="background: linear-gradient(180deg, var(--sidebar-bg-start), var(--sidebar-bg-end)); border-color: var(--sidebar-border);" :class="{ 'translate-x-0': mobileSidebarOpen, '-translate-x-full': !mobileSidebarOpen }">
     <!-- Logo -->
-    <div class="flex items-center justify-between h-16 shrink-0 px-6 border-b" style="background: var(--brand-red); border-color: rgba(255,255,255,0.2);">
+    <div class="flex items-center justify-between h-16 shrink-0 px-6 border-b" style="background: var(--sidebar-brand-bg, var(--brand-red)); border-color: rgba(255,255,255,0.2);">
         <a href="{{ route('dashboard') }}" class="flex items-center space-x-3">
-            <div class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm">
-                <img src="{{ asset('crrms logo.png') }}" alt="CRRMS Logo" class="w-7 h-7 object-contain">
-            </div>
-            <span class="font-semibold text-lg text-white">CRRMS</span>
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-rose-100 text-[#8b1d2c]">
+                <x-heroicon-o-building-office class="h-6 w-6" aria-hidden="true" />
+            </span>
+            <span class="text-lg font-extrabold tracking-widest text-white">CRRMS</span>
         </a>
         <button type="button" aria-label="Close navigation" @click="mobileSidebarOpen = false" class="lg:hidden text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors">
             <x-heroicon-o-x-mark class="w-5 h-5" />
@@ -202,7 +201,7 @@
                 <div x-data="{ open: true }">
                     <button @click="open = !open" class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 group" style="color: var(--nav-group-label); background: transparent;" @mouseover="this.style.background='rgba(255,255,255,0.05)'" @mouseout="this.style.background='transparent'">
                         <div class="flex items-center space-x-3">
-                            <x-heroicon-{{ $item['icon'] }} class="w-5 h-5 shrink-0 transition-colors" style="color: var(--nav-group-label);" />
+                            <x-dynamic-component :component="$item['icon']" class="w-5 h-5 shrink-0" aria-hidden="true" />
                             <span class="whitespace-nowrap uppercase text-xs font-semibold">{{ $item['title'] }}</span>
                         </div>
                         <x-heroicon-o-chevron-down class="w-4 h-4 shrink-0 transition-transform duration-200" style="color: var(--nav-group-label);" x-bind:class="open ? 'rotate-180' : ''" />
@@ -242,7 +241,7 @@
                        @mouseout="this.style.background='transparent'"
                    @endif
                    >
-                    <x-heroicon-{{ $item['icon'] }} class="w-5 h-5 shrink-0 transition-colors" @if($item['active']) style="color: var(--nav-active-text);" @else style="color: var(--nav-text);" @endif />
+                    <x-dynamic-component :component="$item['icon']" class="w-5 h-5 shrink-0" aria-hidden="true" />
                     <span class="ml-3 whitespace-nowrap">{{ $item['title'] }}</span>
                 </a>
             @endif
@@ -257,7 +256,7 @@
             </div>
             <div class="flex-1 min-w-0">
                 <p class="text-sm font-medium truncate" style="color: #FFFFFF;">{{ $user->name }}</p>
-                <p class="text-xs truncate" style="color: #F6C9CD;">{{ $user->email }}</p>
+                <p class="text-xs truncate" style="color: var(--sidebar-account-muted, #F6C9CD);">{{ $user->email }}</p>
             </div>
             @if(in_array($role, ['school_officer', 'admin', 'super_admin'], true))
                 <a href="{{ route('profile.edit') }}" class="p-1.5 rounded-lg transition-colors" style="color: var(--nav-text);" @mouseover="this.style.background='rgba(255,255,255,0.1)'" @mouseout="this.style.background='transparent'">

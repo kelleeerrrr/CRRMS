@@ -165,6 +165,8 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{building}/floors/{floor}/rooms/{room}', [BuildingController::class, 'deleteRoom'])->name('rooms.delete');
     });
 
+    Route::get('/roles', [UserController::class, 'rolesIndex'])->name('roles.index');
+
     // User Management
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('index');
@@ -240,9 +242,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/{serviceRequest}/assign-staff', [ServiceRequestController::class, 'assignStaff'])->name('assign-staff');
     });
 
+    Route::get('/system/configuration', [UserController::class, 'systemConfiguration'])->name('system.configuration');
+
     // Reports
     Route::prefix('reports')->name('reports.')->group(function () {
         Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('/system', [ReportController::class, 'system'])->name('system');
         Route::get('/facility-reservations', [ReportController::class, 'facilityReservations'])->name('facility-reservations');
         Route::get('/equipment-borrowing', [ReportController::class, 'equipmentBorrowing'])->name('equipment-borrowing');
         Route::get('/resource-utilization', [ReportController::class, 'resourceUtilization'])->name('resource-utilization');

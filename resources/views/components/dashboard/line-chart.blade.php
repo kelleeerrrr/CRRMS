@@ -9,7 +9,7 @@
     $chartId = 'line-chart-' . ($attributes['id'] ?? uniqid());
 @endphp
 
-<div class="relative {{ $loading ? 'h-64' : '' }}">
+<div class="relative min-w-0 {{ $loading ? 'h-64' : '' }}">
     @if($loading)
         <x-loading-skeleton class="h-64" />
     @else
@@ -40,7 +40,6 @@
                 curve: 'smooth',
                 width: 2,
             },
-            colors: ['#3B82F6'],
             xaxis: {
                 type: 'category',
                 labels: {
@@ -58,7 +57,6 @@
                 }
             },
             grid: {
-                borderColor: '#e5e7eb',
                 strokeDashArray: 4,
             },
             theme: {
@@ -66,8 +64,7 @@
             }
         };
 
-        const chart = new ApexCharts(document.querySelector("#{{ $chartId }}"), options);
-        chart.render();
+        window.renderDashboardChart(document.getElementById(@js($chartId)), options);
     });
 </script>
 @endpush

@@ -1,8 +1,9 @@
 <x-app-layout>
+    <x-slot name="title">Roles & Permissions</x-slot>
     <x-slot name="header">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Role & Permission Management</h1>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage system roles and review their assigned permissions</p>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Roles & Permissions</h1>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Review user counts and the permissions assigned to each role.</p>
         </div>
     </x-slot>
 
@@ -11,28 +12,17 @@
         <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Role Overview</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             @foreach($roles as $role)
-                @php
-                    $color = match($role->name) {
-                        'user' => '#800000',
-                        'school_officer' => '#800000',
-                        'admin' => '#800000',
-                        default => '#800000',
-                    };
-                @endphp
-                <div 
-                    class="p-4 rounded-lg border transition-all"
-                    style="background: linear-gradient(135deg, {{ $color }} 0%, #5c0000 100%); border-color: rgba(255,255,255,0.2);"
-                >
-                    <h3 class="font-semibold text-white text-lg">{{ $role->display_name ?? ucfirst($role->name) }}</h3>
-                    <p class="text-sm text-white/80 mt-1 line-clamp-2">{{ $roleDescriptions[$role->name] ?? '' }}</p>
+                <div class="rounded-xl border p-4" style="background: var(--stat-orange-light-bg); border-color: var(--card-border);">
+                    <h3 class="font-semibold text-lg">{{ $role->display_name ?? ucfirst($role->name) }}</h3>
+                    <p class="mt-1 text-sm" style="color: var(--text-secondary);">{{ $role->description ?: ($roleDescriptions[$role->name] ?? '') }}</p>
                     <div class="mt-4 flex items-center justify-between">
                         <div class="text-center">
-                            <span class="block text-2xl font-bold text-white">{{ $role->user_count ?? 0 }}</span>
-                            <span class="text-xs text-white/70">user(s)</span>
+                            <span class="block text-2xl font-bold">{{ $role->users_count }}</span>
+                            <span class="text-xs" style="color: var(--text-secondary);">user(s)</span>
                         </div>
                         <div class="text-center">
-                            <span class="block text-2xl font-bold text-white">{{ $role->permissions->count() }}</span>
-                            <span class="text-xs text-white/70">permission(s)</span>
+                            <span class="block text-2xl font-bold">{{ $role->permissions->count() }}</span>
+                            <span class="text-xs" style="color: var(--text-secondary);">permission(s)</span>
                         </div>
                     </div>
                 </div>
@@ -43,12 +33,13 @@
     <!-- Permission Matrix -->
     <x-card>
         <div class="mb-4">
+            <label for="permission-search" class="mb-1 block text-sm font-semibold">Search permissions</label>
             <input 
                 type="text" 
                 id="permission-search"
                 placeholder="Search permissions..." 
                 class="w-full px-4 py-2 border rounded-lg dark:border-gray-700 dark:bg-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                onkeyup="filterPermissions()"
+                oninput="filterPermissions()"
             >
         </div>
         
@@ -73,7 +64,7 @@
                             </td>
                             @foreach($roles as $role)
                                 <td class="px-4 py-2 text-center text-xs text-gray-500 dark:text-gray-400">
-                                    {{ $permissions->count() }} permission(s)
+                                    {{ $role->permissions->where('module', $module)->count() }} assigned
                                 </td>
                             @endforeach
                         </tr>
@@ -86,9 +77,11 @@
                                 @foreach($roles as $role)
                                     <td class="px-4 py-2 text-center">
                                         @if($role->permissions->contains('id', $permission->id))
-                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-green-500 text-white text-xs">✓</span>
+                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-green-100 text-xs text-green-900 dark:bg-green-950 dark:text-green-200" aria-hidden="true">✓</span>
+                                            <span class="sr-only">Assigned</span>
                                         @else
-                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-gray-300 text-gray-500 text-xs">—</span>
+                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-gray-200 text-xs text-gray-700 dark:bg-gray-700 dark:text-gray-200" aria-hidden="true">—</span>
+                                            <span class="sr-only">Not assigned</span>
                                         @endif
                                     </td>
                                 @endforeach
