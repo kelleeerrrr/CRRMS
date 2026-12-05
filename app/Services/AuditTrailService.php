@@ -45,8 +45,9 @@ class AuditTrailService
             $query->where('user_id', $filters['user_id']);
         }
 
-        if (isset($filters['model_type'])) {
-            $query->where('model_type', $filters['model_type']);
+        $tableName = $filters['table_name'] ?? $filters['model_type'] ?? null;
+        if ($tableName !== null) {
+            $query->where('table_name', $tableName);
         }
 
         if (isset($filters['action'])) {
@@ -54,16 +55,17 @@ class AuditTrailService
         }
 
         if (isset($filters['start_date'])) {
-            $query->where('created_at', '>=', $filters['start_date']);
+            $query->whereDate('created_at', '>=', $filters['start_date']);
         }
 
         if (isset($filters['end_date'])) {
-            $query->where('created_at', '<=', $filters['end_date']);
+            $query->whereDate('created_at', '<=', $filters['end_date']);
         }
 
         if (isset($filters['search'])) {
             $query->where(function ($q) use ($filters) {
-                $q->where('model_type', 'like', '%' . $filters['search'] . '%')
+                $q->where('table_name', 'like', '%' . $filters['search'] . '%')
+                    ->when(Str::isUuid($filters['search']), fn ($query) => $query->orWhere('record_id', $filters['search']))
                     ->orWhereHas('user', function ($userQuery) use ($filters) {
                         $userQuery->where('name', 'like', '%' . $filters['search'] . '%');
                     });
@@ -88,7 +90,7 @@ class AuditTrailService
             'total' => AuditTrail::count(),
             'today' => AuditTrail::whereDate('created_at', today())->count(),
             'this_week' => AuditTrail::whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])->count(),
-            'this_month' => AuditTrail::whereMonth('created_at', now()->month)->count(),
+            'this_month' => AuditTrail::whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])->count(),
             'created' => AuditTrail::where('action', 'created')->count(),
             'updated' => AuditTrail::where('action', 'updated')->count(),
             'deleted' => AuditTrail::where('action', 'deleted')->count(),

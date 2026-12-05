@@ -220,6 +220,7 @@
     --text-nav: #ededed;
     --brand-red: #414141;
     --brand-maroon: #414141;
+    --brand-maroon-hover: #555555;
     --link-color: #f0f0f0;
     --topbar-bg: #171717;
     --topbar-border: #ef334f;
@@ -339,4 +340,30 @@ a.account-banner-tile:hover {
 .dark .account-shortcut:focus-visible {
     outline: 2px solid #dedede;
     outline-offset: 2px;
+}
+
+/* Neutralize Tailwind surfaces inside the dark account theme. */
+.dark .account-ui {
+    color-scheme: dark;
+    --account-gray-50: 250 250 250;
+    --account-gray-100: 244 244 244;
+    --account-gray-200: 229 229 229;
+    --account-gray-300: 212 212 212;
+    --account-gray-400: 181 181 181;
+    --account-gray-500: 156 156 156;
+    --account-gray-600: 115 115 115;
+    --account-gray-700: 61 61 61;
+    --account-gray-800: 38 38 38;
+    --account-gray-900: 25 25 25;
+    --account-gray-950: 14 14 14;
+}
+
+.dark .account-ui :where(input, textarea)::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.dark .account-ui :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    border-color: var(--input-focus-ring);
+    --tw-ring-color: var(--input-focus-ring);
 }

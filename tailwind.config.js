@@ -1,6 +1,15 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
 
+import colors from 'tailwindcss/colors';
+
+function accountGrays(palette) {
+    return Object.fromEntries(Object.entries(palette).map(([shade, hex]) => {
+        const channels = hex.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16)).join(' ');
+        return [shade, `rgb(var(--account-gray-${shade}, ${channels}) / <alpha-value>)`];
+    }));
+}
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
@@ -15,6 +24,8 @@ export default {
                 sans: ['Inter', ...defaultTheme.fontFamily.sans],
             },
             colors: {
+                gray: accountGrays(colors.gray),
+                slate: accountGrays(colors.slate),
                 primary: {
                     50: '#fef2f2',
                     100: '#fee2e2',

@@ -77,9 +77,11 @@
                                 @foreach($roles as $role)
                                     <td class="px-4 py-2 text-center">
                                         @if($role->permissions->contains('id', $permission->id))
-                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-green-500 text-white text-xs">✓</span>
+                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-green-100 text-xs text-green-900 dark:bg-green-950 dark:text-green-200" aria-hidden="true">✓</span>
+                                            <span class="sr-only">Assigned</span>
                                         @else
-                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-gray-300 text-gray-500 text-xs">—</span>
+                                            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-gray-200 text-xs text-gray-700 dark:bg-gray-700 dark:text-gray-200" aria-hidden="true">—</span>
+                                            <span class="sr-only">Not assigned</span>
                                         @endif
                                     </td>
                                 @endforeach

@@ -157,7 +157,7 @@
             'items' => [
                 ['title' => 'System Configuration', 'route' => 'system.configuration', 'active' => $currentRoute === 'system.configuration'],
                 ['title' => 'Activity Logs', 'route' => 'activity-logs.index', 'active' => request()->routeIs('activity-logs.*')],
-                ['title' => 'Audit Trails', 'route' => 'audit-trails.index', 'active' => $currentRoute === 'audit-trails.index'],
+                ['title' => 'Audit Trails', 'route' => 'audit-trails.index', 'active' => request()->routeIs('audit-trails.*')],
             ],
         ],
         [
