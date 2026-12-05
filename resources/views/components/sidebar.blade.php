@@ -263,7 +263,7 @@
             </div>
             <div class="flex-1 min-w-0">
                 <p class="text-sm font-medium truncate" style="color: #FFFFFF;">{{ $user->name }}</p>
-                <p class="text-xs truncate" style="color: #F6C9CD;">{{ $user->email }}</p>
+                <p class="text-xs truncate" style="color: var(--sidebar-account-muted, #F6C9CD);">{{ $user->email }}</p>
             </div>
             @if(in_array($role, ['school_officer', 'admin', 'super_admin'], true))
                 <a href="{{ route('profile.edit') }}" class="p-1.5 rounded-lg transition-colors" style="color: var(--nav-text);" @mouseover="this.style.background='rgba(255,255,255,0.1)'" @mouseout="this.style.background='transparent'">

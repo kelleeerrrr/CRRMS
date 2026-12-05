@@ -182,7 +182,10 @@
     --topbar-bg: #651525;
     --sidebar-bg-start: #651525;
     --sidebar-bg-end: #882239;
-    --sidebar-brand-bg: transparent;
+    --sidebar-brand-bg: #651525;
+    --topbar-text: #fff;
+    --topbar-muted: #ffe5ea;
+    --topbar-avatar-bg: #8b1d2c;
     --sidebar-border: #852e41;
     --nav-text: #ffe6e9;
     --nav-group-label: #f8c7ce;
@@ -200,37 +203,74 @@
     --account-accent-surface: #f8e5e7;
     --account-accent-text: #7e1f30;
     --account-accent-hover: #f3d5da;
+    --account-banner-bg: #651525;
+    --account-banner-glow: #a6273e;
+    --account-banner-tile-bg: #f8e5e7;
+    --account-banner-tile-text: #8b1d2c;
+    --account-banner-tile-hover: #fffdfa;
     background: var(--bg-page-start);
     color: var(--text-primary);
 }
 
 .dark .account-ui {
-    --bg-page-start: #21191d;
-    --text-primary: #fff7f6;
-    --text-secondary: #e2cdd2;
-    --text-muted: #c4adb3;
-    --brand-red: #8b1d2c;
-    --topbar-bg: #42131f;
-    --sidebar-bg-start: #42131f;
-    --sidebar-bg-end: #5c1b2b;
-    --sidebar-border: #733648;
-    --card-bg: #302329;
-    --card-border: #513740;
+    --bg-page-start: #121212;
+    --text-primary: #fafafa;
+    --text-secondary: #dedede;
+    --text-muted: #bdbdbd;
+    --text-nav: #ededed;
+    --brand-red: #3a3a3a;
+    --brand-maroon: #3a3a3a;
+    --link-color: #ededed;
+    --topbar-bg: #181818;
+    --topbar-muted: #dedede;
+    --topbar-avatar-bg: #3a3a3a;
+    --topbar-link: #f5f5f5;
+    --topbar-badge-bg: #d4d4d4;
+    --topbar-badge-text: #171717;
+    --message-badge-bg: var(--topbar-badge-bg);
+    --message-badge-text: var(--topbar-badge-text);
+    --sidebar-bg-start: #181818;
+    --sidebar-bg-end: #181818;
+    --sidebar-border: #383838;
+    --sidebar-account-muted: #dedede;
+    --nav-text: #ededed;
+    --nav-group-label: #c7c7c7;
+    --nav-active-bg: #3a3a3a;
+    --nav-active-text: #fff;
+    --input-bg: #242424;
+    --input-border: #4d4d4d;
+    --input-focus-ring: #bdbdbd;
+    --card-bg: #202020;
+    --card-border: #3c3c3c;
     --card-header-bg: var(--card-bg);
     --card-header-border: var(--card-border);
-    --card-header-text: #ffdbe1;
+    --card-header-text: #fafafa;
     --stat-orange-light-bg: var(--card-bg);
     --stat-orange-light-border: var(--card-border);
-    --stat-orange-light-chip: #56303d;
-    --stat-icon-color: #ffc3cf;
-    --account-accent-surface: #482b35;
-    --account-accent-text: #ffc3cf;
-    --account-accent-hover: #603444;
+    --stat-orange-light-chip: #383838;
+    --stat-icon-color: #ededed;
+    --account-accent-surface: #303030;
+    --account-accent-text: #f5f5f5;
+    --account-accent-hover: #414141;
+    --account-banner-bg: #202020;
+    --account-banner-glow: #3a3a3a;
+    --account-banner-tile-bg: #e5e5e5;
+    --account-banner-tile-text: #242424;
+    --account-banner-tile-hover: #fff;
 }
 
 
 .account-dashboard-banner {
-    background: radial-gradient(ellipse at bottom right, #a6273e, transparent 70%), #651525;
+    background: radial-gradient(ellipse at bottom right, var(--account-banner-glow), transparent 70%), var(--account-banner-bg);
+}
+
+.account-banner-tile {
+    background: var(--account-banner-tile-bg);
+    color: var(--account-banner-tile-text);
+}
+
+a.account-banner-tile:hover {
+    background: var(--account-banner-tile-hover);
 }
 
 .account-dashboard-banner::before {

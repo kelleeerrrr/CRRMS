@@ -4,7 +4,7 @@
             <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl">Super Admin Dashboard</h1>
             <p class="mt-3 text-sm leading-relaxed text-white sm:text-base">Welcome back, {{ auth()->user()->name }}. Manage campus accounts and review system activity.</p>
             <div class="mt-6 flex flex-wrap gap-3">
-                <a href="{{ route('users.index') }}" class="inline-flex min-h-[2.75rem] items-center gap-2 rounded-xl bg-[#fffdfa] px-4 text-sm font-bold text-[#8b1d2c] transition hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <a href="{{ route('users.index') }}" class="account-banner-tile inline-flex min-h-[2.75rem] items-center gap-2 rounded-xl px-4 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                     <x-heroicon-o-users class="h-5 w-5" aria-hidden="true" />
                     Manage users
                 </a>
@@ -15,9 +15,9 @@
             </div>
         </div>
         <div class="pointer-events-none absolute right-9 top-1/2 hidden -translate-y-1/2 items-center gap-3 xl:flex" aria-hidden="true">
-            <span class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/10 text-rose-100"><x-heroicon-o-users class="h-7 w-7" /></span>
-            <span class="grid h-24 w-24 place-items-center rounded-2xl bg-rose-100 text-[#8b1d2c]"><x-heroicon-o-building-office class="h-12 w-12" /></span>
-            <span class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/10 text-rose-100"><x-heroicon-o-key class="h-7 w-7" /></span>
+            <span class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/10 text-white"><x-heroicon-o-users class="h-7 w-7" /></span>
+            <span class="account-banner-tile grid h-24 w-24 place-items-center rounded-2xl"><x-heroicon-o-building-office class="h-12 w-12" /></span>
+            <span class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/10 text-white"><x-heroicon-o-key class="h-7 w-7" /></span>
         </div>
     </section>
 
@@ -33,7 +33,7 @@
             <div class="grid items-center gap-6 sm:grid-cols-2">
                 <div class="min-w-0">
                     @if (collect($userOverview['users_by_role'])->sum('y') > 0)
-                        <x-dashboard.donut-chart :data="$userOverview['users_by_role']" title="Users by role" :height="190" :text-legend="true" :colors="['#8b1d2c', '#b94156', '#dd8a91', '#d18e58', '#a96369', '#c8795d']" />
+                        <x-dashboard.donut-chart :data="$userOverview['users_by_role']" title="Users by role" :height="190" :text-legend="true" :colors="['#38404d', '#708096', '#a9b4c2', '#596779', '#c3c9d1', '#858f9f']" />
                     @else
                         <x-empty-state title="No users by role" description="Role assignments will appear here." />
                     @endif

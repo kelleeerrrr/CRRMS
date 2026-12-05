@@ -28,7 +28,7 @@
             <button type="button" aria-label="Notifications" title="Notifications" :aria-expanded="open" @click="open = !open" @click.outside="open = false" class="relative p-2 rounded-xl transition-colors" style="color: white;" @mouseover="this.style.background='rgba(255,255,255,0.1)'" @mouseout="this.style.background='transparent'">
                 <x-heroicon-o-bell class="w-5 h-5" />
                 @if($unreadCount > 0)
-                    <span class="absolute -top-1 -right-1 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 rounded-full" style="background: var(--brand-maroon);">
+                    <span class="absolute -top-1 -right-1 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 rounded-full" style="background: var(--topbar-badge-bg, var(--brand-maroon)); color: var(--topbar-badge-text, white);">
                         {{ $unreadCount }}
                     </span>
                 @endif
@@ -60,22 +60,22 @@
                     @endif
                 </div>
                 <div class="p-4 border-t" style="border-color: var(--card-border);">
-                    <a href="{{ route('notifications.index') }}" class="text-sm font-medium" style="color: var(--brand-maroon);">View all notifications</a>
+                    <a href="{{ route('notifications.index') }}" class="text-sm font-medium" style="color: var(--topbar-link, var(--brand-maroon));">View all notifications</a>
                 </div>
             </div>
         </div>
 
         <!-- User Menu -->
         <div class="relative" x-data="{ open: false }">
-            <button @click="open = !open" @click.outside="open = false" class="flex items-center space-x-2 p-1.5 rounded-xl transition-colors" @mouseover="this.style.background='rgba(0,0,0,0.05)'" @mouseout="this.style.background='transparent'">
-                <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-semibold text-sm shadow-sm" style="background: var(--brand-maroon);">
+            <button type="button" aria-label="Account menu" :aria-expanded="open" @click="open = !open" @click.outside="open = false" class="flex items-center space-x-2 p-1.5 rounded-xl transition-colors hover:bg-white/10">
+                <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-semibold text-sm shadow-sm" style="background: var(--topbar-avatar-bg, var(--brand-maroon));">
                     {{ strtoupper(substr($user->name, 0, 1)) }}
                 </div>
                 <div class="hidden md:block text-left">
-                    <p class="text-sm font-medium" style="color: var(--text-primary);">{{ $user->name }}</p>
-                    <p class="text-xs" style="color: var(--text-secondary);">{{ $user->roles->first()->display_name ?? 'User' }}</p>
+                    <p class="text-sm font-semibold" style="color: var(--topbar-text, var(--text-primary));">{{ $user->name }}</p>
+                    <p class="text-xs" style="color: var(--topbar-muted, var(--text-secondary));">{{ $user->roles->first()->display_name ?? 'User' }}</p>
                 </div>
-                <x-heroicon-o-chevron-down class="w-4 h-4 hidden md:block" style="color: var(--text-muted);" />
+                <x-heroicon-o-chevron-down class="w-4 h-4 hidden md:block" style="color: var(--topbar-muted, var(--text-muted));" aria-hidden="true" />
             </button>
 
             <!-- User Dropdown -->

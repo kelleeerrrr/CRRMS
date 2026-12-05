@@ -11,7 +11,7 @@
     </button>
 
     <div id="topbar-message-dropdown" x-show="open" x-transition style="display: none;"
-        class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-8rem)] bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 z-50">
+        class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-8rem)] bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 z-50" style="background: var(--input-bg); border-color: var(--card-border);">
         <div class="p-4 border-b border-gray-200 dark:border-gray-700">
             <h3 class="font-semibold text-gray-900 dark:text-white">Recent messages</h3>
         </div>
@@ -37,7 +37,7 @@
         </ul>
 
         <div class="p-4 border-t border-gray-200 dark:border-gray-700">
-            <a href="{{ route('chat.index') }}" class="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 font-medium">View all messages</a>
+            <a href="{{ route('chat.index') }}" class="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 font-medium" style="color: var(--topbar-link, var(--link-color));">View all messages</a>
         </div>
     </div>
 </div>
