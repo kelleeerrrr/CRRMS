@@ -126,16 +126,6 @@
                 ['title' => 'Facility Reservations', 'route' => 'reports.facility-reservations', 'active' => $currentRoute === 'reports.facility-reservations'],
                 ['title' => 'Equipment Borrowing', 'route' => 'reports.equipment-borrowing', 'active' => $currentRoute === 'reports.equipment-borrowing'],
                 ['title' => 'Resource Utilization', 'route' => 'reports.resource-utilization', 'active' => $currentRoute === 'reports.resource-utilization'],
-                ['title' => 'Maintenance & Service', 'route' => 'reports.maintenance-service', 'active' => $currentRoute === 'reports.maintenance-service'],
-            ],
-        ],
-        [
-            'title' => 'EXPORT',
-            'icon' => 'heroicon-o-document-arrow-down',
-            'items' => [
-                ['title' => 'Export Reservations', 'route' => 'reports.export-reservations', 'active' => $currentRoute === 'reports.export-reservations'],
-                ['title' => 'Export Borrowing', 'route' => 'reports.export-borrowing', 'active' => $currentRoute === 'reports.export-borrowing'],
-                ['title' => 'Export Resources', 'route' => 'reports.export-resources', 'active' => $currentRoute === 'reports.export-resources'],
             ],
         ],
     ];
