@@ -5,6 +5,8 @@
      @keydown.window.ctrl-k.prevent="open = true"
      class="relative z-50"
      x-show="open"
+     style="display: none;"
+     x-effect="if (open) $nextTick(() => $refs.search.focus())"
      x-transition:enter="transition ease-out duration-200"
      x-transition:enter-start="opacity-0"
      x-transition:enter-end="opacity-100"
@@ -29,7 +31,7 @@
                             @input="$wire.search(query)"
                             placeholder="Search for facilities, equipment, users, reservations..."
                             class="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                            autofocus
+                            x-ref="search"
                         />
                         <kbd class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 text-xs font-semibold text-gray-400 bg-gray-200 dark:bg-gray-600 rounded">ESC</kbd>
                     </div>

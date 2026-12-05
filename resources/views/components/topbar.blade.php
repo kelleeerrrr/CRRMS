@@ -35,7 +35,7 @@
             </button>
 
             <!-- Notification Dropdown -->
-            <div x-show="open" x-transition class="absolute right-0 mt-2 w-80 rounded-xl shadow-lg border z-50" style="background: var(--input-bg); border-color: var(--card-border);">
+            <div x-show="open" x-transition class="absolute right-0 mt-2 w-80 rounded-xl shadow-lg border z-50" style="display: none; background: var(--input-bg); border-color: var(--card-border);">
                 <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--card-border);">
                     <h3 class="font-semibold" style="color: var(--text-primary);">Notifications</h3>
                     @if($unreadCount > 0)
@@ -79,7 +79,7 @@
             </button>
 
             <!-- User Dropdown -->
-            <div x-show="open" x-transition class="absolute right-0 mt-2 w-56 rounded-xl shadow-lg border z-50" style="background: var(--input-bg); border-color: var(--card-border);">
+            <div x-show="open" x-transition class="absolute right-0 mt-2 w-56 rounded-xl shadow-lg border z-50" style="display: none; background: var(--input-bg); border-color: var(--card-border);">
                 <div class="p-4 border-b" style="border-color: var(--card-border);">
                     <p class="font-medium" style="color: var(--text-primary);">{{ $user->name }}</p>
                     <p class="text-sm" style="color: var(--text-secondary);">{{ $user->email }}</p>

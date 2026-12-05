@@ -179,7 +179,7 @@
     };
 @endphp
 
-<aside id="app-sidebar" class="w-64 max-w-full shrink-0 flex flex-col transition-all duration-300 fixed inset-y-0 left-0 lg:static lg:translate-x-0 z-40 h-full shadow-xl lg:shadow-md border-r" style="background: linear-gradient(180deg, var(--sidebar-bg-start), var(--sidebar-bg-end)); border-color: var(--sidebar-border);" :class="{ 'translate-x-0': mobileSidebarOpen, '-translate-x-full': !mobileSidebarOpen }">
+<aside id="app-sidebar" class="w-64 max-w-full shrink-0 flex flex-col transition-all duration-300 fixed inset-y-0 left-0 -translate-x-full lg:static lg:translate-x-0 z-40 h-full shadow-xl lg:shadow-md border-r" style="background: linear-gradient(180deg, var(--sidebar-bg-start), var(--sidebar-bg-end)); border-color: var(--sidebar-border);" :class="{ 'translate-x-0': mobileSidebarOpen, '-translate-x-full': !mobileSidebarOpen }">
     <!-- Logo -->
     <div class="flex items-center justify-between h-16 shrink-0 px-6 border-b" style="background: var(--sidebar-brand-bg, var(--brand-red)); border-color: rgba(255,255,255,0.2);">
         <a href="{{ route('dashboard') }}" class="flex items-center space-x-3">
