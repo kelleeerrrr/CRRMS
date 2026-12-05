@@ -100,6 +100,8 @@ class ReportController extends Controller
     // Admin Reports - Reports and Analytics focus
     public function facilityReservations(Request $request)
     {
+        abort_unless($request->user()->hasRole('admin'), 403);
+
         $filters = $request->only(['start_date', 'end_date', 'status', 'user_id', 'facility_id']);
         $data = $this->reportService->generateReservationReport($filters);
         $users = \App\Models\User::all();
@@ -110,6 +112,8 @@ class ReportController extends Controller
 
     public function equipmentBorrowing(Request $request)
     {
+        abort_unless($request->user()->hasRole('admin'), 403);
+
         $filters = $request->only(['start_date', 'end_date', 'status', 'user_id', 'category']);
         $data = $this->reportService->generateEquipmentReport($filters);
         $users = \App\Models\User::all();
@@ -119,6 +123,8 @@ class ReportController extends Controller
 
     public function resourceUtilization(Request $request)
     {
+        abort_unless($request->user()->hasRole('admin'), 403);
+
         $filters = $request->only(['start_date', 'end_date', 'owner_type', 'category', 'availability']);
         $data = $this->reportService->generateUsageReport($filters);
 
@@ -147,12 +153,16 @@ class ReportController extends Controller
     // Admin Exports
     public function exportBorrowing(Request $request)
     {
+        abort_unless($request->user()->hasRole('admin'), 403);
+
         $filters = $request->only(['start_date', 'end_date', 'status', 'user_id']);
         return $this->reportService->exportEquipmentReport($filters);
     }
 
     public function exportResources(Request $request)
     {
+        abort_unless($request->user()->hasRole('admin'), 403);
+
         $filters = $request->only(['start_date', 'end_date']);
         return $this->reportService->exportUsageReport($filters);
     }

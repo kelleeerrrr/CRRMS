@@ -5,7 +5,8 @@
                 <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Facility Reservations Report</h1>
                 <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Monitor facility reservation statistics and summaries</p>
             </div>
-            <form action="{{ route('reports.export-reservations') }}" method="GET" class="flex gap-2">
+            <form action="{{ route('reports.export-reservations') }}" method="POST" class="flex gap-2">
+                @csrf
                 @foreach($filters as $key => $value)
                     @if($value)
                         <input type="hidden" name="{{ $key }}" value="{{ $value }}">

@@ -243,6 +243,11 @@ Route::middleware('auth')->group(function () {
     // Reports
     Route::prefix('reports')->name('reports.')->group(function () {
         Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('/facility-reservations', [ReportController::class, 'facilityReservations'])->name('facility-reservations');
+        Route::get('/equipment-borrowing', [ReportController::class, 'equipmentBorrowing'])->name('equipment-borrowing');
+        Route::get('/resource-utilization', [ReportController::class, 'resourceUtilization'])->name('resource-utilization');
+        Route::get('/export-borrowing', [ReportController::class, 'exportBorrowing'])->name('export-borrowing');
+        Route::get('/export-resources', [ReportController::class, 'exportResources'])->name('export-resources');
         Route::get('/reservations', [ReportController::class, 'reservations'])->name('reservations');
         Route::post('/export-reservations', [ReportController::class, 'exportReservations'])->name('export-reservations');
         Route::get('/equipment', [ReportController::class, 'equipment'])->name('equipment');
