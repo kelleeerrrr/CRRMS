@@ -45,7 +45,7 @@
     <div class="flex min-h-0 flex-1 flex-col">
         <!-- Resource Information Card - Pinned at Top -->
         @if($conversation->resource_type && $conversation->resource)
-            <div class="min-h-0 max-h-[35vh] overflow-y-auto overscroll-y-contain border-b border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800 supports-[height:100dvh]:max-h-[35dvh]">
+            <div class="min-h-0 max-h-[35vh] overflow-y-auto overscroll-y-contain pb-2 supports-[height:100dvh]:max-h-[35dvh]">
                 @if($conversation->resource_type === 'facility')
                     <x-facility-info-card :facility="$conversation->facility" :reservation="$conversation->facilityReservation" />
                 @elseif($conversation->resource_type === 'equipment')
@@ -118,15 +118,16 @@
             <form action="{{ route('chat.send-message', $conversation) }}" method="POST" enctype="multipart/form-data" class="flex items-center gap-2 sm:gap-3" id="message-form" autocomplete="off">
                 @csrf
                 <div class="min-w-0 flex-1">
-                    <input type="text" name="message" id="message-input" aria-label="Message" placeholder="Type a message..." class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500" required autocomplete="off">
+                    <input type="text" name="message" id="message-input" aria-label="Message" placeholder="Type a message..." class="h-11 w-full rounded-xl border px-4 text-sm focus:ring-2" style="background: var(--input-bg); color: var(--text-primary); border-color: var(--input-border); --tw-ring-color: var(--input-focus-ring);" required autocomplete="off">
                 </div>
-                <label class="inline-flex shrink-0 cursor-pointer items-center rounded-lg p-2 focus-within:ring-2 focus-within:ring-blue-500">
+                <label class="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl border transition-colors hover:bg-gray-100 focus-within:ring-2 dark:hover:bg-gray-800" style="color: var(--text-secondary); border-color: var(--input-border); --tw-ring-color: var(--input-focus-ring);">
                     <input type="file" name="file" class="sr-only" id="file-input" aria-label="Attach file">
-                    <span class="w-6 h-6 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">📎</span>
+                    <x-heroicon-o-paperclip class="h-5 w-5" aria-hidden="true" />
                 </label>
-                <button type="submit" aria-label="Send message" class="shrink-0 px-4 py-2 sm:px-6 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-                    ✈️
-                </button>
+                <x-primary-button aria-label="Send message" class="h-11 min-w-[2.75rem] shrink-0 gap-2">
+                    <x-heroicon-o-arrow-up class="h-5 w-5" aria-hidden="true" />
+                    <span class="hidden sm:inline">Send</span>
+                </x-primary-button>
             </form>
         </div>
     </div>

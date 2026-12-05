@@ -1,21 +1,21 @@
 @props(['resource' => null, 'borrowRequest' => null])
 
 @if($resource)
-<div class="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 border border-red-200 dark:border-red-700 rounded-lg p-4 mb-4 cursor-pointer hover:shadow-md transition-shadow">
-    <div class="flex items-start space-x-4">
+<div class="rounded-xl border px-3 py-2" style="background: var(--card-bg); border-color: var(--card-border);">
+    <div class="flex items-start gap-2.5">
         @if($resource->photos && !empty($resource->photos))
-            <img src="{{ asset('storage/' . $resource->photos[0]) }}" alt="{{ $resource->name }}" class="w-16 h-16 rounded-lg object-cover">
+            <img src="{{ asset('storage/' . $resource->photos[0]) }}" alt="{{ $resource->name }}" class="h-10 w-10 shrink-0 rounded-lg object-cover">
         @elseif($resource->photo)
-            <img src="{{ asset('storage/' . $resource->photo) }}" alt="{{ $resource->name }}" class="w-16 h-16 rounded-lg object-cover">
+            <img src="{{ asset('storage/' . $resource->photo) }}" alt="{{ $resource->name }}" class="h-10 w-10 shrink-0 rounded-lg object-cover">
         @else
-            <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white font-bold text-xl">
+            <div class="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-sm font-bold" style="background: var(--account-accent-surface); color: var(--account-accent-text);">
                 {{ strtoupper(substr($resource->name, 0, 2)) }}
             </div>
         @endif
         
-        <div class="flex-1">
-            <h3 class="font-semibold text-gray-900 dark:text-white text-lg">{{ $resource->name }}</h3>
-            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1 space-y-1">
+        <div class="min-w-0 flex-1">
+            <h3 class="break-words text-sm font-semibold">{{ $resource->name }}</h3>
+            <div class="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs" style="color: var(--text-secondary);">
                 @if($resource->category)
                     <p><span class="font-medium">Category:</span> {{ $resource->category }}</p>
                 @endif
@@ -29,8 +29,8 @@
             </div>
             
             @if($borrowRequest)
-                <div class="mt-3 pt-3 border-t border-red-200 dark:border-red-700">
-                    <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Borrow Request Status</p>
+                <div class="mt-1.5 border-t pt-1.5" style="border-color: var(--card-border);">
+                    <p class="text-xs font-medium text-gray-700 dark:text-gray-300">Borrow Request Status</p>
                     <div class="flex items-center space-x-2 mt-1">
                         <x-status-badge :status="$borrowRequest->status" />
                         <span class="text-xs text-gray-500 dark:text-gray-400">
@@ -46,12 +46,12 @@
         </div>
     </div>
     
-    <div class="flex items-center justify-end space-x-2 mt-3">
-        @if($borrowRequest)
-            <a href="{{ route('resource-borrow-requests.show', $borrowRequest) }}" class="text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium">
+    @if($borrowRequest)
+        <div class="mt-1 flex justify-end">
+            <a href="{{ route('resource-borrow-requests.show', $borrowRequest) }}" class="text-xs font-semibold underline underline-offset-2" style="color: var(--link-color);">
                 View Request
             </a>
-        @endif
-    </div>
+        </div>
+    @endif
 </div>
 @endif
