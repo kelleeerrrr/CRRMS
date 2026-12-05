@@ -14,7 +14,7 @@ The system provides role-based access control to ensure that users can access fu
 |---------------------|----------------------------------------------------------|
 | Project Name        | Campus Resource Reservation and Management System         |
 | Abbreviation        | CRRMS                                                    |
-| Institution         | Batangas State University – The National Engineering Univ |
+| Institution         | Batangas State University – The National Engineering University |
 | Campus              | Alangilan Campus                                         |
 | Course              | CS 413 – Advanced Software Engineering                    |
 | Academic Year       | 2026–2027                                                |
