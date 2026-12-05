@@ -41,7 +41,16 @@ class ReportService
             $query->where('facility_id', $filters['facility_id']);
         }
 
-        return $query->orderBy('created_at', 'desc')->get();
+        $reservations = $query->orderBy('created_at', 'desc')->get();
+
+        return [
+            'reservations' => $reservations,
+            'total' => $reservations->count(),
+            'approved' => $reservations->where('status', 'approved')->count(),
+            'pending' => $reservations->where('status', 'pending')->count(),
+            'rejected' => $reservations->where('status', 'rejected')->count(),
+            'cancelled' => $reservations->where('status', 'cancelled')->count(),
+        ];
     }
 
     public function generateEquipmentReport(array $filters = [])
@@ -64,7 +73,15 @@ class ReportService
             $query->where('user_id', $filters['user_id']);
         }
 
-        return $query->orderBy('created_at', 'desc')->get();
+        $requests = $query->orderBy('created_at', 'desc')->get();
+
+        return [
+            'requests' => $requests,
+            'total' => $requests->count(),
+            'in_use' => $requests->where('status', 'in_use')->count(),
+            'pending' => $requests->where('status', 'pending')->count(),
+            'returned' => $requests->where('status', 'returned')->count(),
+        ];
     }
 
     public function generateInventoryReport(array $filters = [])
@@ -94,15 +111,16 @@ class ReportService
         $endDate = $filters['end_date'] ?? now();
 
         $reservations = FacilityReservation::whereBetween('start_time', [$startDate, $endDate])
-            ->selectRaw('facility_id, COUNT(*) as total_reservations, SUM(CASE WHEN status = "approved" THEN 1 ELSE 0 END) as approved')
+            ->selectRaw('facility_id, COUNT(*) as total_reservations, SUM(CASE WHEN status = \'approved\' THEN 1 ELSE 0 END) as approved')
             ->groupBy('facility_id')
             ->with('facility')
             ->get();
 
-        $equipmentBorrows = EquipmentBorrowRequest::whereBetween('created_at', [$startDate, $endDate])
-            ->selectRaw('equipment_id, COUNT(*) as total_borrows, SUM(CASE WHEN status = "returned" THEN 1 ELSE 0 END) as returned')
-            ->groupBy('equipment_id')
-            ->with('equipment')
+        $equipmentBorrows = EquipmentBorrowRequest::whereBetween('equipment_borrow_requests.created_at', [$startDate, $endDate])
+            ->selectRaw('equipment_borrow_items.equipment_id, COUNT(equipment_borrow_items.id) as total_borrows, SUM(CASE WHEN equipment_borrow_requests.status = \'returned\' THEN 1 ELSE 0 END) as returned')
+            ->join('equipment_borrow_items', 'equipment_borrow_requests.id', '=', 'equipment_borrow_items.borrow_request_id')
+            ->groupBy('equipment_borrow_items.equipment_id')
+            ->with('items.equipment')
             ->get();
 
         return [
@@ -141,10 +159,10 @@ class ReportService
         
         Log::info('Reservation report exported', [
             'filters' => $filters,
-            'count' => $data->count(),
+            'count' => $data['reservations']->count(),
         ]);
 
-        return Excel::download(new ReservationReportExport($data), 'reservations-report.xlsx');
+        return Excel::download(new ReservationReportExport($data['reservations']), 'reservations-report.xlsx');
     }
 
     public function exportEquipmentReport(array $filters = [])
@@ -153,10 +171,10 @@ class ReportService
         
         Log::info('Equipment report exported', [
             'filters' => $filters,
-            'count' => $data->count(),
+            'count' => $data['requests']->count(),
         ]);
 
-        return Excel::download(new EquipmentReportExport($data), 'equipment-report.xlsx');
+        return Excel::download(new EquipmentReportExport($data['requests']), 'equipment-report.xlsx');
     }
 
     public function exportInventoryReport(array $filters = [])
@@ -165,7 +183,7 @@ class ReportService
         
         Log::info('Inventory report exported', [
             'filters' => $filters,
-            'count' => $data->count(),
+            'count' => is_countable($data) ? count($data) : 0,
         ]);
 
         return Excel::download(new InventoryReportExport($data), 'inventory-report.xlsx');
