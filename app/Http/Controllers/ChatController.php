@@ -8,6 +8,7 @@ use App\Models\Message;
 use App\Services\ChatService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 
 class ChatController extends Controller
 {
@@ -154,10 +155,21 @@ class ChatController extends Controller
             return back()->with('error', 'You are not a participant in this conversation.');
         }
 
-        $request->validate([
-            'message' => ['required', 'string'],
-            'file' => ['nullable', 'file', 'max:10240'], // 10MB max
-        ]);
+        try {
+            $request->validate([
+                'message' => ['required', 'string'],
+                'file' => ['nullable', 'file', 'max:10240'], // 10MB max
+            ]);
+        } catch (ValidationException $exception) {
+            if (!$request->wantsJson()) {
+                throw $exception;
+            }
+
+            return response()->json([
+                'success' => false,
+                'errors' => $exception->errors(),
+            ], 422);
+        }
 
         try {
             $data = [
@@ -188,7 +200,11 @@ class ChatController extends Controller
             ]);
 
             if ($request->wantsJson()) {
-                return response()->json(['success' => true, 'message' => $message]);
+                return response()->json([
+                    'success' => true,
+                    'message' => $message,
+                    'html' => view('chat.message', ['message' => $message, 'sender' => $request->user()])->render(),
+                ]);
             }
 
             return back()->with('success', 'Message sent!');

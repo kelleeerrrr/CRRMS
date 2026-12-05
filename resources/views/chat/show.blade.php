@@ -58,46 +58,11 @@
 
         <div id="chat-thread-scroll" role="region" aria-label="Conversation messages" tabindex="0"
             class="min-h-0 flex-1 overflow-y-auto overscroll-y-contain pb-4">
-            <div id="messages-container" class="space-y-4">
+            <div id="messages-container" data-thread-url="{{ route('chat.show', $conversation) }}" class="space-y-4">
                 @forelse($messages as $message)
-                    @if($message->type === 'system')
-                        <div class="flex justify-center">
-                            <span class="px-3 py-1 text-xs text-gray-500 bg-gray-100 dark:bg-gray-700 rounded-full">
-                                {{ $message->content }}
-                            </span>
-                        </div>
-                    @else
-                        <div class="flex {{ $message->sender_id === auth()->id() ? 'justify-end' : 'justify-start' }}">
-                            <div class="min-w-0 max-w-full sm:max-w-md">
-                                <div class="flex items-end {{ $message->sender_id === auth()->id() ? 'flex-row-reverse' : 'flex-row' }}">
-                                    @if($message->sender->profile_photo_path)
-                                        <img src="{{ asset('storage/' . $message->sender->profile_photo_path) }}" alt="{{ $message->sender->name }}" class="w-8 h-8 rounded-full object-cover {{ $message->sender_id === auth()->id() ? 'ml-2' : 'mr-2' }}">
-                                    @else
-                                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm {{ $message->sender_id === auth()->id() ? 'ml-2' : 'mr-2' }}">
-                                            {{ strtoupper(substr($message->sender->name, 0, 1)) }}
-                                        </div>
-                                    @endif
-                                    <div class="{{ $message->sender_id === auth()->id() ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white' }} min-w-0 break-words rounded-lg px-4 py-2">
-                                        @if($message->type === 'file' && $message->file_path)
-                                            <div class="flex items-center space-x-2">
-                                                📎
-                                                <a href="{{ asset('storage/' . $message->file_path) }}" target="_blank" class="underline">
-                                                    {{ $message->file_name }}
-                                                </a>
-                                            </div>
-                                        @else
-                                            <p class="text-sm">{{ $message->content }}</p>
-                                        @endif
-                                        <p class="text-xs {{ $message->sender_id === auth()->id() ? 'text-blue-200' : 'text-gray-500' }} mt-1">
-                                            {{ $message->created_at->format('H:i') }}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endif
+                    @include('chat.message', ['message' => $message])
                 @empty
-                    <div class="text-center text-gray-500 dark:text-gray-400">
+                    <div data-empty-thread class="text-center text-gray-500 dark:text-gray-400">
                         <p>No messages yet. Start the conversation!</p>
                     </div>
                 @endforelse
@@ -114,6 +79,9 @@
                 </div>
             @endif
 
+            <p id="message-send-status" class="sr-only" role="status"></p>
+            <p id="message-send-error" class="mb-2 text-sm text-red-700 dark:text-red-300" role="alert" hidden></p>
+
             <!-- Message Input -->
             <form action="{{ route('chat.send-message', $conversation) }}" method="POST" enctype="multipart/form-data" class="flex items-center gap-2 sm:gap-3" id="message-form" autocomplete="off">
                 @csrf
@@ -125,95 +93,12 @@
                     <x-heroicon-o-paperclip class="h-5 w-5" aria-hidden="true" />
                 </label>
                 <x-primary-button aria-label="Send message" class="h-11 min-w-[2.75rem] shrink-0 gap-2">
-                    <x-heroicon-o-arrow-up class="h-5 w-5" aria-hidden="true" />
-                    <span class="hidden sm:inline">Send</span>
+                    <x-heroicon-o-arrow-up data-send-icon class="h-5 w-5" aria-hidden="true" />
+                    <span data-send-spinner class="hidden h-5 w-5 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" aria-hidden="true"></span>
+                    <span data-send-label class="hidden sm:inline">Send</span>
                 </x-primary-button>
             </form>
         </div>
     </div>
 
-    <script>
-        // Scroll to bottom on load
-        const threadScroll = document.getElementById('chat-thread-scroll');
-        threadScroll.scrollTop = threadScroll.scrollHeight;
-
-        // Clear input after page load (in case of refresh)
-        document.getElementById('message-input').value = '';
-
-        // Handle form submission with AJAX
-        document.getElementById('message-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const messageInput = document.getElementById('message-input');
-            const submitButton = this.querySelector('button[type="submit"]');
-            
-            // Disable button during submission
-            submitButton.disabled = true;
-            
-            fetch(this.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    // Clear the input immediately
-                    messageInput.value = '';
-                    // Reload page to show new message
-                    window.location.reload();
-                } else {
-                    alert('Error sending message: ' + (data.error || 'Unknown error'));
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Error sending message');
-            })
-            .finally(() => {
-                // Re-enable button
-                submitButton.disabled = false;
-            });
-        });
-
-        // Poll for new messages every 3 seconds
-        let lastMessageCount = {{ $messages->count() }};
-        
-        setInterval(() => {
-            fetch('{{ route("chat.show", $conversation) }}', {
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'Accept': 'text/html'
-                }
-            })
-            .then(response => response.text())
-            .then(html => {
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-                const newMessages = doc.getElementById('messages-container');
-                const currentMessages = document.getElementById('messages-container');
-                
-                if (newMessages && currentMessages) {
-                    const newMessageCount = newMessages.children.length;
-                    
-                    if (newMessageCount > lastMessageCount) {
-                        const nearBottom = threadScroll.scrollHeight - threadScroll.scrollTop - threadScroll.clientHeight < 48;
-                        // Get only new messages
-                        for (let i = lastMessageCount; i < newMessageCount; i++) {
-                            if (newMessages.children[i]) {
-                                currentMessages.appendChild(newMessages.children[i].cloneNode(true));
-                            }
-                        }
-                        lastMessageCount = newMessageCount;
-                        if (nearBottom) threadScroll.scrollTop = threadScroll.scrollHeight;
-                    }
-                }
-            })
-            .catch(error => console.error('Error polling for messages:', error));
-        }, 3000);
-    </script>
 </x-app-layout>

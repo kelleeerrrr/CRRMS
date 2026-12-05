@@ -1,3 +1,4 @@
+import './chat-thread';
 import './inventory-search';
 import './report-filter';
 import Alpine from 'alpinejs';
