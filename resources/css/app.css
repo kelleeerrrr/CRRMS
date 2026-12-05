@@ -309,3 +309,23 @@ a.account-banner-tile:hover {
     white-space: normal;
     font-variant-numeric: tabular-nums;
 }
+
+.dark .account-dashboard {
+    --account-card-outline: #aa4e68;
+    --account-inset-outline: #864259;
+    --card-border: var(--account-card-outline);
+    --stat-orange-light-border: var(--account-card-outline);
+}
+
+.dark .account-dashboard-banner {
+    box-shadow: inset 0 0 0 1px var(--account-card-outline);
+}
+
+.dark .account-dashboard-placeholder {
+    border: 1px dashed var(--account-inset-outline);
+}
+
+.dark .account-dashboard .account-detail-tile,
+.dark .account-dashboard .account-shortcut {
+    box-shadow: inset 0 0 0 1px var(--account-inset-outline);
+}
