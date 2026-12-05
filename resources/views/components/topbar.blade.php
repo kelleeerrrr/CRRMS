@@ -4,7 +4,7 @@
     $unreadCount = $user ? $user->notifications()->where('is_read', false)->count() : 0;
 @endphp
 
-<header class="relative z-10 h-16 shrink-0 flex items-center justify-between px-4 sm:px-6 shadow-sm border-b" style="background: var(--topbar-bg); border-color: var(--sidebar-border);">
+<header class="relative z-10 h-16 shrink-0 flex items-center justify-between px-4 sm:px-6 shadow-sm border-b" style="background: var(--topbar-bg); border-color: var(--topbar-border, var(--sidebar-border));">
     <!-- Left Side -->
     <div class="flex items-center space-x-4">
         <!-- Mobile Menu Button -->

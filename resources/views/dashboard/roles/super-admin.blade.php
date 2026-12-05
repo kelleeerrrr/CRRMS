@@ -35,9 +35,7 @@
                     @if (collect($userOverview['users_by_role'])->sum('y') > 0)
                         <x-dashboard.donut-chart :data="$userOverview['users_by_role']" title="Users by role" :height="190" :text-legend="true" :colors="['#38404d', '#708096', '#a9b4c2', '#596779', '#c3c9d1', '#858f9f']" />
                     @else
-                        <div class="account-dashboard-placeholder rounded-xl">
-                            <x-empty-state title="No users by role" description="Role assignments will appear here." />
-                        </div>
+                        <x-empty-state title="No users by role" description="Role assignments will appear here." />
                     @endif
                 </div>
 
@@ -80,9 +78,7 @@
     <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <x-card title="System Activity">
             @if (empty($systemActivity))
-                <div class="account-dashboard-placeholder rounded-xl">
-                    <x-empty-state title="No recent activity" description="No recent system activity recorded." />
-                </div>
+                <x-empty-state title="No recent activity" description="No recent system activity recorded." />
             @else
                 <ol class="divide-y">
                     @foreach ($systemActivity as $activity)
