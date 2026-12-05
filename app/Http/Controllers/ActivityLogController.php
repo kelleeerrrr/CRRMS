@@ -21,12 +21,20 @@ class ActivityLogController extends Controller
     {
         $this->authorize('viewAny', ActivityLog::class);
 
-        $filters = $request->only(['user_id', 'action', 'model_type', 'start_date', 'end_date', 'search']);
+        $filters = $request->validate([
+            'user_id' => ['nullable', 'uuid'],
+            'action' => ['nullable', 'string', 'max:255'],
+            'module' => ['nullable', 'string', 'max:255'],
+            'model_type' => ['nullable', 'string', 'max:255'],
+            'start_date' => ['nullable', 'date_format:Y-m-d'],
+            'end_date' => ['nullable', 'date_format:Y-m-d'],
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
         $activityLogs = $this->activityLogService->getActivityLogs($filters);
         $statistics = $this->activityLogService->getActivityStatistics();
-        $users = User::all();
+        $users = User::orderBy('name')->get(['id', 'name']);
 
-        return view('activity-logs.index', compact('activityLogs', 'statistics', 'users'));
+        return view('activity-logs.index', compact('activityLogs', 'statistics', 'users', 'filters'));
     }
 
     public function show(ActivityLog $activityLog)

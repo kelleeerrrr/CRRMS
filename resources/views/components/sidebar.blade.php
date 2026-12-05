@@ -156,7 +156,7 @@
             'icon' => 'heroicon-o-cog',
             'items' => [
                 ['title' => 'System Configuration', 'route' => '#', 'active' => false],
-                ['title' => 'Activity Logs', 'route' => 'activity-logs.index', 'active' => $currentRoute === 'activity-logs.index'],
+                ['title' => 'Activity Logs', 'route' => 'activity-logs.index', 'active' => request()->routeIs('activity-logs.*')],
                 ['title' => 'Audit Trails', 'route' => 'audit-trails.index', 'active' => $currentRoute === 'audit-trails.index'],
             ],
         ],

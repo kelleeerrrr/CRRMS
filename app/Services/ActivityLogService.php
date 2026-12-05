@@ -47,16 +47,17 @@ class ActivityLogService
             $query->where('action', $filters['action']);
         }
 
-        if (isset($filters['model_type'])) {
-            $query->where('model_type', $filters['model_type']);
+        $module = $filters['module'] ?? $filters['model_type'] ?? null;
+        if ($module !== null) {
+            $query->where('module', $module);
         }
 
         if (isset($filters['start_date'])) {
-            $query->where('created_at', '>=', $filters['start_date']);
+            $query->whereDate('created_at', '>=', $filters['start_date']);
         }
 
         if (isset($filters['end_date'])) {
-            $query->where('created_at', '<=', $filters['end_date']);
+            $query->whereDate('created_at', '<=', $filters['end_date']);
         }
 
         if (isset($filters['search'])) {
@@ -83,7 +84,7 @@ class ActivityLogService
             'total' => ActivityLog::count(),
             'today' => ActivityLog::whereDate('created_at', today())->count(),
             'this_week' => ActivityLog::whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])->count(),
-            'this_month' => ActivityLog::whereMonth('created_at', now()->month)->count(),
+            'this_month' => ActivityLog::whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])->count(),
             'login' => ActivityLog::where('action', 'login')->count(),
             'logout' => ActivityLog::where('action', 'logout')->count(),
             'create' => ActivityLog::where('action', 'create')->count(),
