@@ -257,3 +257,15 @@
 .account-shortcut:hover {
     background: var(--account-accent-hover);
 }
+.account-ui .dashboard-stat-label {
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.account-ui .dashboard-stat-value {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    font-variant-numeric: tabular-nums;
+}

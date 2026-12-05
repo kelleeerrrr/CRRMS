@@ -2,7 +2,7 @@
     <section class="account-dashboard-banner relative isolate overflow-hidden rounded-3xl p-6 text-white sm:p-9 xl:pr-[18rem]">
         <div class="relative max-w-2xl">
             <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl">Super Admin Dashboard</h1>
-            <p class="mt-3 text-sm leading-relaxed text-rose-100 sm:text-base">Welcome back, {{ auth()->user()->name }}. Manage campus accounts and review system activity.</p>
+            <p class="mt-3 text-sm leading-relaxed text-white sm:text-base">Welcome back, {{ auth()->user()->name }}. Manage campus accounts and review system activity.</p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{{ route('users.index') }}" class="inline-flex min-h-[2.75rem] items-center gap-2 rounded-xl bg-[#fffdfa] px-4 text-sm font-bold text-[#8b1d2c] transition hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                     <x-heroicon-o-users class="h-5 w-5" aria-hidden="true" />
@@ -21,7 +21,7 @@
         </div>
     </section>
 
-    <div class="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 xl:grid-cols-4">
+    <div class="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-4">
         <x-dashboard.stat-card title="Total Users" :value="number_format($stats['total_users'])" icon="users" />
         <x-dashboard.stat-card title="Active Users" :value="number_format($stats['active_users'])" icon="check-circle" />
         <x-dashboard.stat-card title="System Activity Today" :value="number_format($stats['system_activity'])" icon="clock" />
@@ -33,7 +33,7 @@
             <div class="grid items-center gap-6 sm:grid-cols-2">
                 <div class="min-w-0">
                     @if (collect($userOverview['users_by_role'])->sum('y') > 0)
-                        <x-dashboard.donut-chart :data="$userOverview['users_by_role']" title="Users by role" :height="220" :colors="['#8b1d2c', '#b94156', '#dd8a91', '#d18e58', '#a96369', '#c8795d']" />
+                        <x-dashboard.donut-chart :data="$userOverview['users_by_role']" title="Users by role" :height="190" :text-legend="true" :colors="['#8b1d2c', '#b94156', '#dd8a91', '#d18e58', '#a96369', '#c8795d']" />
                     @else
                         <x-empty-state title="No users by role" description="Role assignments will appear here." />
                     @endif
@@ -50,14 +50,14 @@
             </div>
         </x-card>
 
-        <x-card title="Roles &amp; Permissions">
+        <x-card title="Roles & Permissions">
             <dl class="mb-4 grid grid-cols-2 gap-3">
                 <div class="account-detail-tile rounded-xl p-3">
-                    <dt class="text-xs font-semibold" style="color: var(--text-secondary);">Total Roles</dt>
+                    <dt class="text-sm font-semibold" style="color: var(--text-secondary);">Total Roles</dt>
                     <dd class="mt-1 text-xl font-bold tabular-nums">{{ number_format($rolePermissionOverview['total_roles']) }}</dd>
                 </div>
                 <div class="account-detail-tile rounded-xl p-3">
-                    <dt class="text-xs font-semibold" style="color: var(--text-secondary);">Total Permissions</dt>
+                    <dt class="text-sm font-semibold" style="color: var(--text-secondary);">Total Permissions</dt>
                     <dd class="mt-1 text-xl font-bold tabular-nums">{{ number_format($rolePermissionOverview['total_permissions']) }}</dd>
                 </div>
             </dl>
@@ -65,7 +65,7 @@
             <ul class="divide-y">
                 @forelse ($rolePermissionOverview['roles'] as $entry)
                     <li class="account-detail-row flex items-center justify-between gap-3 py-3 text-sm">
-                        <span class="break-words font-semibold">{{ $entry['name'] }}</span>
+                        <span class="min-w-0 break-words font-semibold">{{ $entry['name'] }}</span>
                         <span class="account-detail-tile shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold">{{ $entry['permissions_count'] }} {{ Str::plural('permission', $entry['permissions_count']) }}</span>
                     </li>
                 @empty
@@ -97,7 +97,7 @@
                             <div class="min-w-0">
                                 <p class="break-words text-sm font-bold">{{ $activity['action'] }}</p>
                                 <p class="mt-1 break-words text-sm" style="color: var(--text-secondary);">{{ $activity['description'] }}</p>
-                                <p class="mt-1 break-words text-xs" style="color: var(--text-secondary);">{{ $activity['user'] }} · {{ $activity['time'] }}</p>
+                                <p class="mt-1 break-words text-sm" style="color: var(--text-secondary);">{{ $activity['user'] }} · {{ $activity['time'] }}</p>
                             </div>
                         </li>
                     @endforeach

@@ -22,8 +22,8 @@ $themeColor = $statColors[$color] ?? $statColors['orange-light'];
     @else
         <div class="flex items-center justify-between">
             <div class="flex-1 min-w-0 pr-2">
-                <p class="text-xs" style="color: var(--text-secondary);">{{ $title }}</p>
-                <p class="text-[28px] font-bold truncate" style="color: var(--text-primary);">{{ $value }}</p>
+                <p class="dashboard-stat-label text-xs" style="color: var(--text-secondary);">{{ $title }}</p>
+                <p class="dashboard-stat-value text-[28px] font-bold truncate" style="color: var(--text-primary);">{{ $value }}</p>
                 @if($trend !== null)
                     <p class="text-xs mt-1" style="color: {{ $trendUp ? 'var(--badge-approved-text)' : 'var(--badge-rejected-text)' }};">
                         @if($trendUp)
