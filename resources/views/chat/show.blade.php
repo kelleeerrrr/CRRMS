@@ -44,9 +44,9 @@
     </x-slot>
 
     <div class="flex min-h-0 flex-1 flex-col">
-        <div id="chat-thread-scroll" class="min-h-0 flex-1 overflow-y-auto overscroll-y-contain pb-4">
-            <!-- Resource Information Card -->
-            @if($conversation->resource_type && $conversation->resource)
+        <!-- Resource Information Card - Pinned at Top -->
+        @if($conversation->resource_type && $conversation->resource)
+            <div class="shrink-0 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
                 @if($conversation->resource_type === 'facility')
                     <x-facility-info-card :facility="$conversation->facility" :reservation="$conversation->facilityReservation" />
                 @elseif($conversation->resource_type === 'equipment')
@@ -54,8 +54,10 @@
                 @elseif($conversation->resource_type === 'resource')
                     <x-resource-info-card :resource="$conversation->resource" :borrowRequest="$conversation->resourceBorrowRequest" />
                 @endif
-            @endif
+            </div>
+        @endif
 
+        <div id="chat-thread-scroll" class="min-h-0 flex-1 overflow-y-auto overscroll-y-contain pb-4">
     <div class="h-[calc(100vh-200px)] flex flex-col">
         <!-- Messages -->
         <div class="flex-1 overflow-y-auto space-y-4 mb-4" id="messages-container">
@@ -89,12 +91,13 @@
                                         <p class="text-sm">{{ $message->content }}</p>
                                     @endif
                                     <p class="text-xs {{ $message->sender_id === auth()->id() ? 'text-blue-200' : 'text-gray-500' }} mt-1">
-                                    {{ $message->created_at->format('H:i') }}
-                                </p>
+                                        {{ $message->created_at->format('H:i') }}
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                    @endif
+                    </div>
+                @endif
                 @empty
                     <div class="text-center text-gray-500 dark:text-gray-400">
                         <p>No messages yet. Start the conversation!</p>
