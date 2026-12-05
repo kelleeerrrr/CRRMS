@@ -73,14 +73,28 @@ class ReportService
             $query->where('user_id', $filters['user_id']);
         }
 
+        if (isset($filters['category'])) {
+            $query->whereHas('items.equipment', function ($q) use ($filters) {
+                $q->where('category', $filters['category']);
+            });
+        }
+
         $requests = $query->orderBy('created_at', 'desc')->get();
+
+        // Calculate overdue count
+        $overdue = $requests->where('status', 'in_use')
+            ->where('return_date', '<', now())
+            ->count();
 
         return [
             'requests' => $requests,
             'total' => $requests->count(),
-            'in_use' => $requests->where('status', 'in_use')->count(),
+            'approved' => $requests->where('status', 'approved')->count(),
             'pending' => $requests->where('status', 'pending')->count(),
+            'in_use' => $requests->where('status', 'in_use')->count(),
             'returned' => $requests->where('status', 'returned')->count(),
+            'rejected' => $requests->where('status', 'rejected')->count(),
+            'overdue' => $overdue,
         ];
     }
 
