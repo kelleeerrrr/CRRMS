@@ -93,8 +93,8 @@
                 <div class="border-t py-2" style="border-color: var(--card-border);">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="w-full flex items-center px-4 py-2 text-sm transition-colors" style="color: var(--badge-rejected-text);" @mouseover="this.style.background='rgba(0,0,0,0.05)'" @mouseout="this.style.background='transparent'">
-                            <x-heroicon-o-arrow-right class="w-5 h-5 mr-3" />
+                        <button type="submit" class="flex w-full items-center px-4 py-2 text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5" style="color: var(--badge-rejected-text);">
+                            <x-heroicon-o-arrow-right class="mr-3 h-5 w-5" aria-hidden="true" />
                             Sign out
                         </button>
                     </form>

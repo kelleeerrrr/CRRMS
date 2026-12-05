@@ -101,7 +101,7 @@
     <x-card>
         <div class="flex items-start space-x-4">
             <div class="w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900 flex items-center justify-center flex-shrink-0">
-                <x-heroicon-o-box class="w-6 h-6 text-green-600 dark:text-green-400" />
+                <x-heroicon-o-cube class="w-6 h-6 text-green-600 dark:text-green-400" />
             </div>
             <div class="flex-1">
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Inventory Reports</h3>

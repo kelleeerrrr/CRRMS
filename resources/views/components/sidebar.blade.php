@@ -149,14 +149,14 @@
             'icon' => 'heroicon-o-users',
             'items' => [
                 ['title' => 'Manage Users', 'route' => 'users.index', 'active' => $currentRoute === 'users.index'],
-                ['title' => 'Role & Permission', 'route' => 'roles.index', 'active' => $currentRoute === 'roles.index'],
+                ['title' => 'Role & Permission', 'route' => '#', 'active' => false],
             ],
         ],
         [
             'title' => 'SYSTEM',
             'icon' => 'heroicon-o-cog',
             'items' => [
-                ['title' => 'System Configuration', 'route' => 'system.configuration', 'active' => $currentRoute === 'system.configuration'],
+                ['title' => 'System Configuration', 'route' => '#', 'active' => false],
                 ['title' => 'Activity Logs', 'route' => 'activity-logs.index', 'active' => $currentRoute === 'activity-logs.index'],
                 ['title' => 'Audit Trails', 'route' => 'audit-trails.index', 'active' => $currentRoute === 'audit-trails.index'],
             ],
@@ -165,7 +165,7 @@
             'title' => 'REPORTS',
             'icon' => 'heroicon-o-chart-bar',
             'items' => [
-                ['title' => 'System Reports', 'route' => 'reports.system', 'active' => $currentRoute === 'reports.system'],
+                ['title' => 'System Reports', 'route' => '#', 'active' => false],
             ],
         ],
     ];
