@@ -18,9 +18,10 @@
         @livewireStyles
     </head>
     <body class="font-sans antialiased" style="color: var(--text-primary);">
-        <div id="app" class="flex h-screen overflow-hidden supports-[height:100dvh]:h-dvh" x-data="{ mobileSidebarOpen: false }" @keydown.escape.window="mobileSidebarOpen = false">
+        @php($accountRole = auth()->user()->roles()->first()?->name ?? 'user')
+        <div id="app" @class(['flex h-screen overflow-hidden supports-[height:100dvh]:h-dvh', 'account-ui' => $accountRole === 'super_admin']) x-data="{ mobileSidebarOpen: false }" @keydown.escape.window="mobileSidebarOpen = false">
             <!-- Sidebar -->
-            @include('components.sidebar')
+            @include('components.sidebar', ['role' => $accountRole])
 
             <!-- Main Content -->
             <div class="flex min-h-0 min-w-0 flex-1 flex-col">

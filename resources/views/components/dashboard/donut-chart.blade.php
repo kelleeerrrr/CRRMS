@@ -2,6 +2,7 @@
     'data' => [],
     'title' => null,
     'height' => 250,
+    'colors' => ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'],
     'loading' => false,
 ])
 
@@ -33,7 +34,7 @@
                 height: {{ $height }},
                 toolbar: { show: false },
             },
-            colors: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'],
+            colors: @js($colors),
             plotOptions: {
                 pie: {
                     donut: {

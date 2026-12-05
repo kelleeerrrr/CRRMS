@@ -171,3 +171,89 @@
         background: var(--bg-page-start);
     }
 }
+
+/* Apply the sign-in palette to accounts that opt into the refreshed shell. */
+.account-ui {
+    --bg-page-start: #f7efeb;
+    --text-primary: #261d20;
+    --text-secondary: #62535a;
+    --text-muted: #74616a;
+    --brand-red: #8b1d2c;
+    --topbar-bg: #651525;
+    --sidebar-bg-start: #651525;
+    --sidebar-bg-end: #882239;
+    --sidebar-brand-bg: transparent;
+    --sidebar-border: #852e41;
+    --nav-text: #ffe6e9;
+    --nav-group-label: #f8c7ce;
+    --nav-active-bg: #f8e5e7;
+    --nav-active-text: #651525;
+    --card-bg: #fffdfa;
+    --card-border: #edddda;
+    --card-header-bg: #fffdfa;
+    --card-header-border: #edddda;
+    --card-header-text: #651525;
+    --stat-orange-light-bg: var(--card-bg);
+    --stat-orange-light-border: var(--card-border);
+    --stat-orange-light-chip: #f8e5e7;
+    --stat-icon-color: #8b1d2c;
+    --account-accent-surface: #f8e5e7;
+    --account-accent-text: #7e1f30;
+    --account-accent-hover: #f3d5da;
+    background: var(--bg-page-start);
+    color: var(--text-primary);
+}
+
+.dark .account-ui {
+    --bg-page-start: #21191d;
+    --text-primary: #fff7f6;
+    --text-secondary: #e2cdd2;
+    --text-muted: #c4adb3;
+    --brand-red: #8b1d2c;
+    --topbar-bg: #42131f;
+    --sidebar-bg-start: #42131f;
+    --sidebar-bg-end: #5c1b2b;
+    --sidebar-border: #733648;
+    --card-bg: #302329;
+    --card-border: #513740;
+    --card-header-bg: var(--card-bg);
+    --card-header-border: var(--card-border);
+    --card-header-text: #ffdbe1;
+    --stat-orange-light-bg: var(--card-bg);
+    --stat-orange-light-border: var(--card-border);
+    --stat-orange-light-chip: #56303d;
+    --stat-icon-color: #ffc3cf;
+    --account-accent-surface: #482b35;
+    --account-accent-text: #ffc3cf;
+    --account-accent-hover: #603444;
+}
+
+
+.account-dashboard-banner {
+    background: radial-gradient(ellipse at bottom right, #a6273e, transparent 70%), #651525;
+}
+
+.account-dashboard-banner::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background-image: linear-gradient(90deg, white 1px, transparent 1px), linear-gradient(white 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(135deg, transparent 25%, black);
+    opacity: .1;
+}
+
+.account-detail-row {
+    border-color: var(--card-border);
+}
+
+.account-detail-tile,
+.account-shortcut {
+    background: var(--account-accent-surface);
+    color: var(--account-accent-text);
+}
+
+.account-shortcut:hover {
+    background: var(--account-accent-hover);
+}
