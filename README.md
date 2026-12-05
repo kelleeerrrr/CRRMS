@@ -1,9 +1,5 @@
 # Campus Resource Reservation and Management System (CRRMS)
 
-<div align="center">
-  <img src="public/crrms logo.png" alt="CRRMS Logo" width="200">
-</div>
-
 A web-based **Campus Resource Reservation and Management System (CRRMS)** developed for Batangas State University – The National Engineering University, Alangilan Campus.
 
 CRRMS aims to streamline campus resource management by providing a centralized platform for facility reservations, equipment borrowing, resource management, announcements, notifications, and communication.
@@ -14,15 +10,15 @@ The system provides role-based access control to ensure that users can access fu
 
 ## Project Information
 
-| Information | Details |
-|---|---|
-| Project Name | Campus Resource Reservation and Management System |
-| Abbreviation | CRRMS |
-| Institution | Batangas State University – The National Engineering University |
-| Campus | Alangilan Campus |
-| Course | CS 413 – Advanced Software Engineering |
-| Academic Year | 2026–2027 |
-| Project Type | Web-Based Information System |
+| Information          | Details                                                  |
+|---------------------|----------------------------------------------------------|
+| Project Name        | Campus Resource Reservation and Management System         |
+| Abbreviation        | CRRMS                                                    |
+| Institution         | Batangas State University – The National Engineering Univ |
+| Campus              | Alangilan Campus                                         |
+| Course              | CS 413 – Advanced Software Engineering                    |
+| Academic Year       | 2026–2027                                                |
+| Project Type        | Web-Based Information System                              |
 
 ## Features
 
@@ -74,12 +70,12 @@ The system provides role-based access control to ensure that users can access fu
 
 CRRMS implements four primary roles:
 
-| Role | Responsibilities |
-|---|---|
-| **User (Student/Faculty)** | Browses available facilities, equipment, and resources; submits reservations and borrowing requests; manages personal transactions and resource listings. |
-| **School Officer** | Manages school-owned facilities, equipment, and resources; handles reservation and borrowing approvals and other operational activities. |
-| **Admin** | Handles system reports, analytics, and operational monitoring. |
-| **Super Admin** | Manages users, roles, permissions, system configuration, logs, and system-level oversight. |
+| Role                 | Responsibilities                                                                 |
+|---------------------|---------------------------------------------------------------------------------|
+| User (Student/Faculty) | Browses facilities, equipment, resources; submits reservations and borrowing requests; manages personal transactions and resource listings. |
+| School Officer       | Manages school-owned facilities, equipment, and resources; handles reservation and borrowing approvals and other operational activities. |
+| Admin                | Handles system reports, analytics, and operational monitoring.                   |
+| Super Admin          | Manages users, roles, permissions, system configuration, logs, and system-level oversight. |
 
 Each role has specific permissions that restrict access to authorized functionalities.
 
@@ -87,19 +83,19 @@ Each role has specific permissions that restrict access to authorized functional
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| PHP | Backend programming language |
-| Laravel | Backend web application framework |
-| PostgreSQL | Relational database management system |
-| Blade | Server-side templating |
-| Livewire | Interactive user interface components |
-| Tailwind CSS | Frontend styling |
-| JavaScript | Client-side functionality |
-| Laravel Reverb | Real-time event broadcasting |
-| Laravel Echo | Client-side event listening |
-| Git and GitHub | Version control and collaboration |
-| PHPUnit | Automated testing |
+| Technology          | Purpose                                                 |
+|---------------------|---------------------------------------------------------|
+| PHP                 | Backend programming language                             |
+| Laravel             | Backend web application framework                        |
+| PostgreSQL          | Relational database management system                  |
+| Blade               | Server-side templating                                  |
+| Livewire            | Interactive user interface components                    |
+| Tailwind CSS        | Frontend styling                                        |
+| JavaScript          | Client-side functionality                               |
+| Laravel Reverb      | Real-time event broadcasting                            |
+| Laravel Echo        | Client-side event listening                            |
+| Git and GitHub      | Version control and collaboration                       |
+| PHPUnit             | Automated testing                                       |
 
 ---
 
@@ -282,11 +278,11 @@ CRRMS/
 
 Developed by BS Computer Science students of Batangas State University – The National Engineering University, Alangilan Campus.
 
-| Name | Role |
-|---|---|
-| **Irish D. Rivera** | Project Leader |
-| **Marielle J. Rectin** | Developer |
-| **Albert Jr. Soriano** | Developer |
+| Name                | Role            |
+|---------------------|-----------------|
+| Irish D. Rivera     | Project Leader  |
+| Marielle J. Rectin  | Developer       |
+| Soriano             | Developer       |
 
 **Course:** CS 413 – Advanced Software Engineering
 
