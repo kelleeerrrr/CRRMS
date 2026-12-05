@@ -12,8 +12,7 @@ The system provides role-based access control to ensure that users can access fu
 
 | Information          | Details                                                  |
 |---------------------|----------------------------------------------------------|
-| Project Name        | Campus Resource Reservation and Management System         |
-| Abbreviation        | CRRMS                                                    |
+| Project Name        | Campus Resource Reservation and Management System (CRRMS)         |
 | Institution         | Batangas State University – The National Engineering University |
 | Campus              | Alangilan Campus                                         |
 | Course              | CS 413 – Advanced Software Engineering                    |
@@ -278,11 +277,11 @@ CRRMS/
 
 Developed by BS Computer Science students of Batangas State University – The National Engineering University, Alangilan Campus.
 
-| Name                | Role            |
+| Name                | Role                                  |
 |---------------------|-----------------|
-| Irish D. Rivera     | Project Leader  |
-| Marielle J. Rectin  | Developer       |
-| Soriano             | Developer       |
+| Irish D. Rivera     | Project Leader                        |
+| Marielle J. Rectin  | Developer                             |
+| Soriano             | Developer                             |
 
 **Course:** CS 413 – Advanced Software Engineering
 
