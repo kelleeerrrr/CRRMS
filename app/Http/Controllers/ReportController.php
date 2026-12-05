@@ -119,7 +119,7 @@ class ReportController extends Controller
 
     public function resourceUtilization(Request $request)
     {
-        $filters = $request->only(['start_date', 'end_date']);
+        $filters = $request->only(['start_date', 'end_date', 'owner_type', 'category', 'availability']);
         $data = $this->reportService->generateUsageReport($filters);
 
         return view('reports.resource-utilization', compact('data', 'filters'));

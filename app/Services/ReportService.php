@@ -121,29 +121,45 @@ class ReportService
 
     public function generateUsageReport(array $filters = [])
     {
-        $startDate = $filters['start_date'] ?? now()->subMonth();
-        $endDate = $filters['end_date'] ?? now();
+        $query = \App\Models\Resource::with(['owner', 'borrowRequests']);
 
-        $reservations = FacilityReservation::whereBetween('start_time', [$startDate, $endDate])
-            ->selectRaw('facility_id, COUNT(*) as total_reservations, SUM(CASE WHEN status = \'approved\' THEN 1 ELSE 0 END) as approved')
-            ->groupBy('facility_id')
-            ->with('facility')
-            ->get();
+        if (isset($filters['start_date'])) {
+            $query->where('created_at', '>=', $filters['start_date']);
+        }
 
-        $equipmentBorrows = EquipmentBorrowRequest::whereBetween('equipment_borrow_requests.created_at', [$startDate, $endDate])
-            ->selectRaw('equipment_borrow_items.equipment_id, COUNT(equipment_borrow_items.id) as total_borrows, SUM(CASE WHEN equipment_borrow_requests.status = \'returned\' THEN 1 ELSE 0 END) as returned')
-            ->join('equipment_borrow_items', 'equipment_borrow_requests.id', '=', 'equipment_borrow_items.borrow_request_id')
-            ->groupBy('equipment_borrow_items.equipment_id')
-            ->with('items.equipment')
-            ->get();
+        if (isset($filters['end_date'])) {
+            $query->where('created_at', '<=', $filters['end_date']);
+        }
+
+        if (isset($filters['owner_type'])) {
+            $query->where('owner_type', $filters['owner_type']);
+        }
+
+        if (isset($filters['category'])) {
+            $query->where('category', $filters['category']);
+        }
+
+        if (isset($filters['availability'])) {
+            if ($filters['availability'] === 'available') {
+                $query->where('status', 'available')->where('available_quantity', '>', 0);
+            } elseif ($filters['availability'] === 'unavailable') {
+                $query->where(function ($q) {
+                    $q->where('status', '!=', 'available')->orWhere('available_quantity', '<=', 0);
+                });
+            }
+        }
+
+        $resources = $query->orderBy('created_at', 'desc')->get();
 
         return [
-            'reservations' => $reservations,
-            'equipment_borrows' => $equipmentBorrows,
-            'period' => [
-                'start' => $startDate,
-                'end' => $endDate,
-            ],
+            'resources' => $resources,
+            'total' => $resources->count(),
+            'school_owned' => $resources->where('owner_type', 'school')->count(),
+            'user_owned' => $resources->where('owner_type', 'user')->count(),
+            'available' => $resources->where('status', 'available')->where('available_quantity', '>', 0)->count(),
+            'unavailable' => $resources->where(function ($r) {
+                return $r->status !== 'available' || $r->available_quantity <= 0;
+            })->count(),
         ];
     }
 

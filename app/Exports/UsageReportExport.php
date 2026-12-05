@@ -17,28 +17,32 @@ class UsageReportExport implements FromCollection, WithHeadings, WithMapping
 
     public function collection()
     {
-        return collect($this->data['reservations']);
+        return collect($this->data['resources']);
     }
 
     public function headings(): array
     {
         return [
-            'Facility',
-            'Total Reservations',
-            'Approved',
-            'Period Start',
-            'Period End',
+            'Resource ID',
+            'Resource Name',
+            'Category',
+            'Owner',
+            'Availability',
+            'Usage Count',
+            'Last Used',
         ];
     }
 
-    public function map($reservation): array
+    public function map($resource): array
     {
         return [
-            $reservation->facility->name ?? 'N/A',
-            $reservation->total_reservations,
-            $reservation->approved,
-            $this->data['period']['start']?->format('M j, Y') ?? 'N/A',
-            $this->data['period']['end']?->format('M j, Y') ?? 'N/A',
+            $resource->id,
+            $resource->name ?? 'N/A',
+            ucfirst($resource->category ?? 'N/A'),
+            $resource->owner_type === 'school' ? 'School' : ($resource->owner->name ?? 'User'),
+            $resource->status === 'available' && $resource->available_quantity > 0 ? 'Available' : 'Unavailable',
+            $resource->borrowRequests()->count() ?? 0,
+            $resource->borrowRequests()->latest()->first()?->created_at?->format('M j, Y') ?? 'Never',
         ];
     }
 }
