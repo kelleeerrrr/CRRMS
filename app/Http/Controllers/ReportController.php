@@ -170,17 +170,22 @@ class ReportController extends Controller
     // Super Admin System Reports
     public function system(Request $request)
     {
-        $filters = $request->only(['start_date', 'end_date']);
+        $this->authorize('super-admin');
+
+        $filters = $request->validate([
+            'start_date' => ['nullable', 'date_format:Y-m-d'],
+            'end_date' => ['nullable', 'date_format:Y-m-d'],
+        ]);
         $data = [
             'total_users' => \App\Models\User::count(),
             'active_users' => \App\Models\User::where('status', 'active')->count(),
             'total_roles' => \App\Models\Role::count(),
             'total_permissions' => \App\Models\Permission::count(),
-            'activity_logs' => \App\Models\ActivityLog::when($filters['start_date'] ?? null, fn($q) => $q->where('created_at', '>=', $filters['start_date']))
-                ->when($filters['end_date'] ?? null, fn($q) => $q->where('created_at', '<=', $filters['end_date']))
+            'activity_logs' => \App\Models\ActivityLog::when($filters['start_date'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '>=', $date))
+                ->when($filters['end_date'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '<=', $date))
                 ->count(),
-            'audit_trails' => \App\Models\AuditTrail::when($filters['start_date'] ?? null, fn($q) => $q->where('created_at', '>=', $filters['start_date']))
-                ->when($filters['end_date'] ?? null, fn($q) => $q->where('created_at', '<=', $filters['end_date']))
+            'audit_trails' => \App\Models\AuditTrail::when($filters['start_date'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '>=', $date))
+                ->when($filters['end_date'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '<=', $date))
                 ->count(),
         ];
 

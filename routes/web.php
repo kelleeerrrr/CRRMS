@@ -240,9 +240,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/{serviceRequest}/assign-staff', [ServiceRequestController::class, 'assignStaff'])->name('assign-staff');
     });
 
+    Route::get('/system/configuration', [UserController::class, 'systemConfiguration'])->name('system.configuration');
+
     // Reports
     Route::prefix('reports')->name('reports.')->group(function () {
         Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('/system', [ReportController::class, 'system'])->name('system');
         Route::get('/facility-reservations', [ReportController::class, 'facilityReservations'])->name('facility-reservations');
         Route::get('/equipment-borrowing', [ReportController::class, 'equipmentBorrowing'])->name('equipment-borrowing');
         Route::get('/resource-utilization', [ReportController::class, 'resourceUtilization'])->name('resource-utilization');

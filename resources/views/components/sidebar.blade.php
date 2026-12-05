@@ -155,7 +155,7 @@
             'title' => 'SYSTEM',
             'icon' => 'heroicon-o-cog',
             'items' => [
-                ['title' => 'System Configuration', 'route' => '#', 'active' => false],
+                ['title' => 'System Configuration', 'route' => 'system.configuration', 'active' => $currentRoute === 'system.configuration'],
                 ['title' => 'Activity Logs', 'route' => 'activity-logs.index', 'active' => request()->routeIs('activity-logs.*')],
                 ['title' => 'Audit Trails', 'route' => 'audit-trails.index', 'active' => $currentRoute === 'audit-trails.index'],
             ],
@@ -164,7 +164,7 @@
             'title' => 'REPORTS',
             'icon' => 'heroicon-o-chart-bar',
             'items' => [
-                ['title' => 'System Reports', 'route' => '#', 'active' => false],
+                ['title' => 'System Reports', 'route' => 'reports.system', 'active' => $currentRoute === 'reports.system'],
             ],
         ],
     ];
