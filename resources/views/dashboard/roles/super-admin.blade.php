@@ -16,7 +16,7 @@
         </div>
         <div class="pointer-events-none absolute right-9 top-1/2 hidden -translate-y-1/2 items-center gap-3 xl:flex" aria-hidden="true">
             <span class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/10 text-white"><x-heroicon-o-users class="h-7 w-7" /></span>
-            <span class="account-banner-tile grid h-24 w-24 place-items-center rounded-2xl"><x-heroicon-o-building-office class="h-12 w-12" /></span>
+            <span class="account-banner-tile account-banner-mark grid h-24 w-24 place-items-center rounded-2xl"><x-heroicon-o-building-office class="h-12 w-12" /></span>
             <span class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/10 text-white"><x-heroicon-o-key class="h-7 w-7" /></span>
         </div>
     </section>
@@ -30,10 +30,10 @@
 
     <div class="grid items-start gap-6 xl:grid-cols-2">
         <x-card title="User Overview">
-            <div class="grid items-center gap-6 sm:grid-cols-2">
+            <div class="grid items-center gap-6 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
                 <div class="min-w-0">
                     @if (collect($userOverview['users_by_role'])->sum('y') > 0)
-                        <x-dashboard.donut-chart :data="$userOverview['users_by_role']" title="Users by role" :height="190" :text-legend="true" :colors="['#38404d', '#708096', '#a9b4c2', '#596779', '#c3c9d1', '#858f9f']" />
+                        <x-dashboard.donut-chart :data="$userOverview['users_by_role']" title="Users by role" :height="190" :text-legend="true" :colors="['#651525', '#b34457', '#d78794', '#825244', '#a3755b', '#e7b4a3']" :dark-colors="['#f0f0f0', '#8a8a8a', '#bcbcbc', '#606060', '#d5d5d5', '#a5a5a5']" />
                     @else
                         <x-empty-state title="No users by role" description="Role assignments will appear here." />
                     @endif
