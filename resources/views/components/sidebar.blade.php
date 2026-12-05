@@ -148,7 +148,7 @@
             'icon' => 'heroicon-o-users',
             'items' => [
                 ['title' => 'Manage Users', 'route' => 'users.index', 'active' => $currentRoute === 'users.index'],
-                ['title' => 'Role & Permission', 'route' => '#', 'active' => false],
+                ['title' => 'Roles & Permissions', 'route' => 'roles.index', 'active' => $currentRoute === 'roles.index'],
             ],
         ],
         [

@@ -215,15 +215,7 @@ class UserController extends Controller
     {
         $this->authorize('viewAny', \App\Models\Role::class);
 
-        $roles = \App\Models\Role::with('permissions')->get()->sortBy('name');
-        
-        // Get user count for each role
-        $roles = $roles->map(function ($role) {
-            $role->user_count = \App\Models\User::whereHas('roles', function($q) use ($role) {
-                $q->where('name', $role->name);
-            })->count();
-            return $role;
-        });
+        $roles = \App\Models\Role::with('permissions')->withCount('users')->orderBy('name')->get();
 
         // Get all permissions grouped by module
         $allPermissions = \App\Models\Permission::all()->groupBy('module');

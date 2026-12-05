@@ -165,6 +165,8 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{building}/floors/{floor}/rooms/{room}', [BuildingController::class, 'deleteRoom'])->name('rooms.delete');
     });
 
+    Route::get('/roles', [UserController::class, 'rolesIndex'])->name('roles.index');
+
     // User Management
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('index');
