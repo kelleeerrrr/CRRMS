@@ -265,6 +265,15 @@ The project includes 6 PHPUnit test suites covering role access control, polymor
 - 10.50 seconds execution time
 - PostgreSQL test database
 
+| Test Suite | Test File | Status |
+|------------|-----------|--------|
+| TC01: Role Access Control | TC01_RoleAccessControlTest.php | Passed |
+| TC02: Polymorphic Resources | TC02_PolymorphicResourcesTest.php | Passed |
+| TC03: Facility Reservation | TC03_FacilityReservationTest.php | Passed |
+| TC04: Equipment Borrowing | TC04_EquipmentBorrowingTest.php | Passed |
+| TC05: Database Notifications | TC05_DBNotificationsTest.php | Passed |
+| TC06: Reports and Audit Logs | TC06_ReportsAndAuditLogsTest.php | Passed |
+
 Run the project's automated tests using:
 
 ```bash
